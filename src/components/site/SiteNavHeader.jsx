@@ -6,6 +6,7 @@ const NAV = [
   ['Home', '/'],
   ['Arcade', '/arcade'],
   ['Platforms', '/platforms'],
+  ['About', '/about-us'],
 ];
 
 /* Sticky glass header shared by the inner pages: the landing header styles (.hd / .logo / .hda) with page links
