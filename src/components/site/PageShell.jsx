@@ -4,6 +4,7 @@ import '@/components/landing-page/styles/landing-page.css';
 import '@/components/landing-page/styles/landing-page-mobile.css';
 import '@/components/landing-page/styles/landing-page-extras.css';
 import '@/components/arcade/styles/arcade.css';
+import '@/components/arcade/styles/arcade-motion.css';
 import { useEffect } from 'react';
 import IconSprite from '@/components/landing-page/components/IconSprite.jsx';
 import SiteFooter from '@/components/landing-page/sections/SiteFooter.jsx';

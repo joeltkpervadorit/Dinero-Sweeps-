@@ -1,0 +1,29 @@
+/* Arcade motion for the lobby rows and the filtered grid (cards rise in, 50ms stagger). */
+@keyframes arRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+.ar-rise > * { opacity: 0; }
+.ar-rise[data-seen="true"] > * { opacity: 1; animation: arRise .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.ar-rise[data-seen="true"] > :nth-child(2) { animation-delay: 50ms; }
+.ar-rise[data-seen="true"] > :nth-child(3) { animation-delay: 100ms; }
+.ar-rise[data-seen="true"] > :nth-child(4) { animation-delay: 150ms; }
+.ar-rise[data-seen="true"] > :nth-child(5) { animation-delay: 200ms; }
+.ar-rise[data-seen="true"] > :nth-child(6) { animation-delay: 250ms; }
+.ar-rise[data-seen="true"] > :nth-child(n+7) { animation-delay: 300ms; }
+
+.ar-grid > * { animation: arRise .45s cubic-bezier(.2, .8, .2, 1) backwards; }
+.ar-grid > :nth-child(12n+2) { animation-delay: 50ms; }
+.ar-grid > :nth-child(12n+3) { animation-delay: 100ms; }
+.ar-grid > :nth-child(12n+4) { animation-delay: 150ms; }
+.ar-grid > :nth-child(12n+5) { animation-delay: 200ms; }
+.ar-grid > :nth-child(12n+6) { animation-delay: 250ms; }
+.ar-grid > :nth-child(12n+7) { animation-delay: 300ms; }
+.ar-grid > :nth-child(12n+8) { animation-delay: 350ms; }
+.ar-grid > :nth-child(12n+9) { animation-delay: 400ms; }
+.ar-grid > :nth-child(12n+10) { animation-delay: 450ms; }
+.ar-grid > :nth-child(12n+11) { animation-delay: 500ms; }
+.ar-grid > :nth-child(12n+12) { animation-delay: 550ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-rise > * { opacity: 1 !important; animation: none !important; }
+  .ar-grid > * { animation: none !important; }
+}

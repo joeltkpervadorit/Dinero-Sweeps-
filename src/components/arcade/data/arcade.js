@@ -28,16 +28,18 @@ export const CATEGORIES = [
 export const CATEGORY_LABEL = { slots: 'Slots', 'fish-tables': 'Fish Tables', 'table-games': 'Table Games' };
 
 export const GAMES = [
-  { id: 'golden-queen', name: 'Golden Queen', category: 'slots', badge: 'Hot', image: '/assets/golden-queen.webp' },
-  { id: 'olympus-strike', name: 'Olympus Strike', category: 'slots', badge: 'New', image: '/assets/olympus-strike.webp' },
-  { id: 'fish-hunter', name: 'Fish Hunter', category: 'fish-tables', badge: 'Hot', image: '/assets/fish-hunter.webp' },
-  { id: 'roulette-royale', name: 'Roulette Royale', category: 'table-games', badge: 'Live', image: '/assets/roulette-royale.webp' },
-  { id: 'lucky-fortune', name: 'Lucky Fortune', category: 'slots', badge: 'Top', image: '/assets/lucky-fortune.webp' },
-  { id: 'sweet-bonanza', name: 'Sweet Bonanza', category: 'slots', badge: 'Hot', image: '/assets/sweet-bonanza.webp' },
-  { id: 'dragon-tiger', name: 'Dragon Tiger', category: 'table-games', badge: 'Top', image: '/assets/dragon-tiger.webp' },
-  { id: 'pirate-treasure', name: 'Pirate Treasure', category: 'slots', badge: 'New', image: '/assets/pirate-treasure.webp' },
-  { id: 'dice-deluxe', name: 'Dice Deluxe', category: 'table-games', badge: 'New', image: '/assets/dice-deluxe.webp' },
-  { id: 'wild-west-slots', name: 'Wild West Slots', category: 'slots', badge: null, image: '/assets/wild-west-slots.webp' },
+  { id: 'golden-queen', name: 'Golden Queen', category: 'slots', badge: 'Hot', image: '/images/arcade/golden-queen.png' },
+  { id: 'olympus-strike', name: 'Olympus Strike', category: 'slots', badge: 'New', image: '/images/arcade/olympus-strike.png' },
+  { id: 'fish-hunter', name: 'Fish Hunter', category: 'fish-tables', badge: 'Hot', image: '/images/arcade/fish-hunter.png' },
+  { id: 'roulette-royale', name: 'Roulette Royale', category: 'table-games', badge: 'Live', image: '/images/arcade/roulette-royale.png' },
+  { id: 'lucky-fortune', name: 'Lucky Fortune', category: 'slots', badge: 'Top', image: '/images/arcade/lucky-fortune.png' },
+  { id: 'sweet-bonanza', name: 'Sweet Bonanza', category: 'slots', badge: 'Hot', image: '/images/arcade/sweet-bonanza.png' },
+  { id: 'dragon-tiger', name: 'Dragon Tiger', category: 'table-games', badge: 'Top', image: '/images/arcade/dragon-tiger.png' },
+  { id: 'pirate-treasure', name: 'Pirate Treasure', category: 'slots', badge: 'New', image: '/images/arcade/pirate-treasure.png' },
+  { id: 'dice-deluxe', name: 'Dice Deluxe', category: 'table-games', badge: 'New', image: '/images/arcade/dice-deluxe.png' },
+  { id: 'wild-west-slots', name: 'Wild West Slots', category: 'slots', badge: null, image: '/images/arcade/wild-west-slots.png' },
+  { id: 'blue-dragon-777', name: 'Blue Dragon 777', category: 'slots', badge: null, image: '/images/arcade/blue-dragon-777.png' },
+  { id: 'cash-machine-slot', name: 'Cash Machine Slot', category: 'slots', badge: null, image: '/images/arcade/cash-machine-slot.png' },
 ];
 
 export const FEATURED_IDS = ['golden-queen', 'olympus-strike', 'fish-hunter', 'roulette-royale', 'lucky-fortune'];

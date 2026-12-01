@@ -9,7 +9,7 @@ import '@/components/site/main-tabs.css';
 const TABS = [
   { label: 'Casino', href: '/', icon: 'cards', match: (p) => p === '/' },
   { label: 'Redeem', href: '/redeem', icon: 'coin', match: (p) => p === '/redeem' },
-  { label: 'Arcade', href: '/platforms', icon: 'joystick', match: (p) => p === '/platforms' || p.startsWith('/platforms/') },
+  { label: 'Arcade', href: '/arcade', icon: 'joystick', match: (p) => p === '/arcade' || p.startsWith('/arcade/') || p === '/platforms' || p.startsWith('/platforms/') },
 ];
 
 /* Casino · Redeem · Arcade switcher: a slim strip above every page's header. Mounted once in the root layout so it

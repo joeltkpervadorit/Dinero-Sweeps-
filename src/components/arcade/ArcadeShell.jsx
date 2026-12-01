@@ -3,15 +3,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import PageShell, { scrollToId, useReveal } from '@/components/site/PageShell.jsx';
 import NoPurchase from '@/components/site/NoPurchase.jsx';
-import ExclusivePlatforms from '@/components/site/ExclusivePlatforms.jsx';
 import ArcadeHero from '@/components/arcade/sections/ArcadeHero.jsx';
 import CategoryBar from '@/components/arcade/sections/CategoryBar.jsx';
-import FeaturedSpotlight from '@/components/arcade/sections/FeaturedSpotlight.jsx';
+import ArcadeLobby from '@/components/arcade/lobby/ArcadeLobby.jsx';
 import CategoryGrid from '@/components/arcade/sections/CategoryGrid.jsx';
-import JackpotBanner from '@/components/arcade/sections/JackpotBanner.jsx';
-import SpinWheelBanner from '@/components/arcade/sections/SpinWheelBanner.jsx';
-import GameRow from '@/components/arcade/components/GameRow.jsx';
-import { CATEGORIES, ROUTES, ROWS, gamesFor } from '@/components/arcade/data/arcade.js';
+import { CATEGORIES, ROUTES, gamesFor } from '@/components/arcade/data/arcade.js';
 
 const PAGE_SIZE = 12;
 const isCategory = (id) => CATEGORIES.some((c) => c.id === id);
@@ -55,7 +51,7 @@ export default function ArcadeShell() {
     setCategory('lobby');
     setQuery('');
     writeCategory('lobby');
-    requestAnimationFrame(() => requestAnimationFrame(() => scrollToId('exclusive')));
+    requestAnimationFrame(() => requestAnimationFrame(() => scrollToId('ar-platforms')));
   }, []);
 
   // Results replace the lobby, so bring the grid's top back into view if the user searched from further down.
@@ -70,13 +66,11 @@ export default function ArcadeShell() {
 
   return (
     <PageShell current={ROUTES.arcade}>
-      <div className="ar-wrap">
-        <ArcadeHero onBrowse={() => scrollToId('ar-top')} />
-      </div>
+      <ArcadeHero />
       <span className="ar-anchor" id="ar-top" aria-hidden="true" />
       <CategoryBar active={category} onSelect={select} onPlatforms={showPlatforms} query={query} onQuery={onQuery} />
-      <div className="ar-wrap ar-body">
-        {filtering ? (
+      {filtering ? (
+        <div className="ar-wrap ar-body">
           <CategoryGrid
             title={category === 'lobby' ? 'Games' : current.title}
             icon={category === 'lobby' ? 'search' : current.icon}
@@ -86,19 +80,11 @@ export default function ArcadeShell() {
             onMore={() => setShown((n) => n + PAGE_SIZE)}
             onReset={() => { setQuery(''); select('lobby'); }}
           />
-        ) : (
-          <>
-            <FeaturedSpotlight />
-            <GameRow {...ROWS[0]} games={gamesFor(ROWS[0].id)} onViewAll={() => select(ROWS[0].id)} />
-            <GameRow {...ROWS[1]} games={gamesFor(ROWS[1].id)} onViewAll={() => select(ROWS[1].id)} />
-            <JackpotBanner />
-            {ROWS.slice(2).map((row) => (
-              <GameRow key={row.id} {...row} games={gamesFor(row.id)} onViewAll={() => select(row.id)} />
-            ))}
-            <ExclusivePlatforms next={ROUTES.arcade} viewAll={ROUTES.platforms} />
-            <SpinWheelBanner />
-          </>
-        )}
+        </div>
+      ) : (
+        <ArcadeLobby />
+      )}
+      <div className="ar-wrap">
         <NoPurchase />
       </div>
     </PageShell>

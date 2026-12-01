@@ -23,7 +23,7 @@ export default function CategoryGrid({ title, icon, games, query, shown, onMore,
         </>
       ) : (
         <div className="ar-empty" role="status">
-          <img src="/assets/prop-magic-lamp.webp" alt="" width="96" height="96" />
+          <img src="/images/arcade/genie-think.png" alt="" width="96" height="96" />
           <h3>No games found.</h3>
           <p>Try another provider or search.</p>
           <button type="button" className="btn sm gh" onClick={onReset}>Back to Lobby</button>
