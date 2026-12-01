@@ -14,6 +14,8 @@ const PATHS = {
   close: <path d="M6 6l12 12M18 6L6 18" />,
   shield: <><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
   check: <path d="M5 12l4 4 10-10" />,
+  joystick: <><rect x="3" y="14" width="18" height="7" rx="2.5" /><path d="M12 14V9.5" /><circle cx="12" cy="6.5" r="3" /><path d="M7 17.5h2.5" /></>,
+  rips: <><path d="M6 3h12v6.5l-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z" /><path d="M6 14l2 1.5 2-1.5 2 1.5 2-1.5 2 1.5 2-1.5v7H6z" /></>,
   trophy: <><path d="M8 4h8v5a4 4 0 01-8 0z" /><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4" /><path d="M12 13v4M8 21h8M9.5 17h5" /></>,
 };
 
