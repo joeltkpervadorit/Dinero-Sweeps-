@@ -1,5 +1,5 @@
 import './globals.css';
-import BottomNav from '@/components/site/BottomNav.jsx';
+import MainTabs from '@/components/site/MainTabs.jsx';
 
 export const metadata = {
   title: 'Dinero Sweeps | Free-to-Play Social Casino',
@@ -34,8 +34,8 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <MainTabs />
         {children}
-        <BottomNav />
       </body>
     </html>
   );

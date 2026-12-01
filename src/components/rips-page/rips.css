@@ -1,5 +1,5 @@
 /* /rips — Coming Soon. Builds on the landing tokens (.ds) and inner-page frame (.ar). Prefix `rp-`. */
-.rp .ar-main{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--hdh) - var(--dn-off, 0px))}
+.rp .ar-main{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--hdh) - 44px)}
 .rp-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:620px;margin:28px auto 48px;padding:44px 22px 36px;
   text-align:center;border-radius:28px;overflow:hidden;isolation:isolate;
   background:radial-gradient(80% 70% at 50% 0,rgba(254,73,243,.26),transparent 65%),radial-gradient(70% 80% at 0 100%,rgba(123,60,255,.26),transparent 70%),linear-gradient(160deg,#2a1158,#170a32 60%,#120826);
