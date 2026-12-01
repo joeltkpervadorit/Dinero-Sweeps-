@@ -1,0 +1,38 @@
+/* Casino · Rips · Arcade switcher (MainTabs.jsx): a slim strip above the page header. Lives outside `.ds`,
+   so it carries its own copies of the landing tokens. */
+.mt{--pink:#fe49f3;--pink2:#ff85f8;--gold:#ffcf5a;--tx2:#c9bfe6;
+  position:relative;z-index:51;display:flex;justify-content:center;
+  padding:calc(6px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px));
+  background:#0a0619;border-bottom:1px solid rgba(255,255,255,.06);
+  font-family:"Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mt *,.mt *::before,.mt *::after{box-sizing:border-box}
+
+.mt-seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:340px;padding:3px;border-radius:999px;isolation:isolate;
+  background:#160c30;box-shadow:inset 0 0 0 1px rgba(255,133,248,.16)}
+
+/* Selected-tab pill: slides to the active column; hidden when no tab matches. */
+.mt-ind{position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 3);border-radius:999px;opacity:0;
+  transform:translateX(calc(var(--mt-i, 0) * 100%));
+  background:linear-gradient(180deg,rgba(255,133,248,.32),rgba(179,3,169,.32));
+  box-shadow:inset 0 0 0 1px rgba(255,133,248,.55),0 0 12px rgba(254,73,243,.25);
+  transition:transform .35s cubic-bezier(.3,1.25,.5,1),opacity .2s}
+.mt-seg[data-active] .mt-ind{opacity:1}
+
+.mt-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:32px;padding:0 6px;border-radius:999px;
+  color:var(--tx2);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.mt-tab:hover{color:#fff}
+.mt-tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.mt-tab.on{color:#fff}
+
+.mt-ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:filter .2s}
+.mt-tab.on .mt-ic{color:var(--pink2);filter:drop-shadow(0 0 4px rgba(254,73,243,.8))}
+.mt-lb{font:800 11px/1 "Figtree",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+
+.mt-soon{padding:2px 4px;border-radius:999px;font:900 7px/1 "Figtree",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2a1400;
+  background:linear-gradient(180deg,#ffe08a,var(--gold) 60%,#f5a623)}
+.mt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:350px){.mt-soon{display:none}.mt-lb{letter-spacing:.06em}}
+@media (min-width:1000px){.mt-seg{max-width:380px}.mt-tab{height:34px}}
+@media (prefers-reduced-motion:reduce){.mt-ind,.mt-tab,.mt-ic{transition:none}}
+@media print{.mt{display:none}}

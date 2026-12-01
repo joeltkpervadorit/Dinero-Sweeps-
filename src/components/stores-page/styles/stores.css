@@ -1,0 +1,256 @@
+/* Dinero Sweeps — Store (/stores). Builds on the landing tokens (.ds), buttons (.btn, .kick) and the shared arcade
+   layout (ar-wrap, ar-body, reveal). New classes use the `st-` prefix. Mobile-first: phones get compact row cards
+   (coin · amounts · price, full-width button); the `page` container switches to vertical ticket cards at 600px and
+   wider grids at 1000px. */
+
+.st{--st-gold:linear-gradient(180deg,#fff1c2 0,#ffd66b 40%,#f5a623 100%);--st-green:#8ff0b0}
+
+/* ================= hero ================= */
+.st-hero{position:relative;display:grid;margin-top:12px;padding:22px 20px 20px;border-radius:24px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 70% at 100% 0,rgba(255,190,80,.26),transparent 64%),radial-gradient(75% 95% at 85% 10%,rgba(254,73,243,.26),transparent 66%),radial-gradient(70% 90% at 0 100%,rgba(123,60,255,.3),transparent 70%),linear-gradient(150deg,#24104d,#140929 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,207,90,.28),inset 0 0 44px rgba(254,73,243,.1),0 22px 54px rgba(0,0,0,.42)}
+.st-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+.st-hero-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.st-hero-c>*{animation:arUp .8s cubic-bezier(.2,.8,.2,1) backwards}
+.st-hero-c>:nth-child(2){animation-delay:.08s}.st-hero-c>:nth-child(3){animation-delay:.16s}.st-hero-c>:nth-child(4){animation-delay:.24s}.st-hero-c>:nth-child(5){animation-delay:.32s}
+.st-h1{margin:0;font-family:var(--fd);font-weight:800;font-stretch:88%;font-size:clamp(30px,9.2cqw,74px);line-height:.98;letter-spacing:-.03em;text-shadow:0 4px 24px rgba(13,8,32,.6)}
+.st-h1>span{display:block}
+.st-h1 em{display:inline-block;padding-right:.08em;font-family:var(--fs);font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.01em;color:transparent;
+  background:var(--st-gold);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 18px rgba(255,170,40,.35))}
+
+/* GC / SC explainer */
+.st-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0;padding:0;list-style:none}
+.st-legend li{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border-radius:14px;background:rgba(13,8,32,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+.st-legend img{width:30px;height:30px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.st-legend span{display:flex;flex-direction:column;gap:2px;min-width:0;font:600 11.5px/1.25 var(--fb);color:var(--tx2)}
+.st-legend b{font-weight:800;font-size:12px;color:#fff}
+
+/* section jump chips */
+.st-jump{display:flex;gap:8px;width:calc(100% + 40px);margin:0 -20px;padding:2px 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.st-jump::-webkit-scrollbar{display:none}
+.st-jump button{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 14px 0 16px;border:0;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,133,248,.35);color:#fff;font:800 12px/1 var(--fb);letter-spacing:.08em;text-transform:uppercase;transition:background .2s,box-shadow .2s,transform .15s}
+.st-jump button .ic{color:var(--pink2);transition:transform .25s}
+.st-jump button:hover{background:rgba(254,73,243,.14);box-shadow:inset 0 0 0 1.5px var(--pink2)}
+.st-jump button:hover .ic{transform:translateX(3px) rotate(90deg)}
+.st-jump button:active{transform:scale(.96)}
+.st-acct{font-size:13px;line-height:1.4;color:var(--tx2)}
+.st-acct a{display:inline-block;margin:-12px -4px;padding:12px 4px;color:var(--pink2);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* hero art: tucked in the top-right corner on phones */
+.st-hero-art{position:absolute;top:-6px;right:-18px;z-index:1;width:150px;height:150px;pointer-events:none}
+.st-halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,90,.55),rgba(254,73,243,.22) 60%,transparent)}
+.st-rays{position:absolute;inset:-20%;border-radius:50%;opacity:.35;
+  background:repeating-conic-gradient(from 0deg,rgba(255,220,140,.5) 0 6deg,transparent 6deg 22deg);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 72%);mask:radial-gradient(closest-side,#000 30%,transparent 72%);animation:spinSlow 40s linear infinite}
+.st-chest{position:absolute;left:50%;top:52%;width:78%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 16px 26px rgba(0,0,0,.55));animation:stChest 6s ease-in-out infinite}
+.st-fl{position:absolute;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:stFloat 5s ease-in-out infinite}
+.st-fl.f1{width:24%;left:2%;top:10%}
+.st-fl.f2{width:20%;right:20%;top:2%;animation-delay:-1.6s}
+.st-fl.f3{width:18%;right:6%;bottom:12%;animation-delay:-3s}
+.st-fl.f4{display:none}
+
+/* ================= body / sections ================= */
+.st-body{padding-top:24px}
+.st-loading{display:flex;align-items:center;gap:10px;margin-bottom:-24px;font:700 13px/1.2 var(--fb);color:var(--tx2)}
+.st-spin{width:18px;height:18px;flex:none;border-radius:50%;border:2.5px solid rgba(255,133,248,.25);border-top-color:var(--pink2);animation:spinSlow .8s linear infinite}
+.st-sec{scroll-margin-top:calc(var(--hdh) + 16px)}
+.st-sh{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.st-sh-i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:13px;
+  background:linear-gradient(160deg,rgba(254,73,243,.28),rgba(123,60,255,.18));box-shadow:inset 0 0 0 1px rgba(255,133,248,.4),0 0 18px rgba(254,73,243,.2)}
+.st-sh-i img{width:26px;height:26px;object-fit:contain}
+.st-sh-c{min-width:0;padding-top:4px}
+.st-sh-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0;font-family:var(--fd);font-weight:800;font-stretch:90%;font-size:clamp(22px,6.4cqw,32px);line-height:1.05;letter-spacing:-.02em}
+.st-sh-t small{font:600 12px/1.2 var(--fb);letter-spacing:.02em;color:var(--tx2)}
+.st .st-sh-s{margin-top:6px;max-width:38em;font-size:14px;line-height:1.45;color:var(--tx2);text-wrap:pretty}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+
+/* ================= package card (phone: row layout) ================= */
+.st-card{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"top top top" "coin amt price" "btn btn btn";align-items:center;column-gap:12px;
+  min-width:0;padding:14px 14px 14px 12px;border-radius:20px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(165deg,rgba(62,26,114,.58),rgba(20,10,44,.94));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 14px 30px rgba(0,0,0,.32);
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;animation:arUp .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0ms)}
+.st-edge{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,133,248,.8),transparent)}
+.st-top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.st-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 10px 5px 8px;border-radius:999px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  background:rgba(254,73,243,.16);box-shadow:inset 0 0 0 1px rgba(255,133,248,.45);color:var(--pink2);font:800 10.5px/1.1 var(--fb);letter-spacing:.12em;text-transform:uppercase}
+.st-badge img{width:15px;height:15px;flex:none;object-fit:contain}
+.st-badge.best,.st-badge.ult,.st-badge.t2{background:linear-gradient(180deg,#ffe28a,#f5a623);box-shadow:0 4px 14px rgba(255,190,60,.35),inset 0 1px 0 rgba(255,255,255,.55);color:#2a1500}
+.st-badge.pop{background:linear-gradient(180deg,#ff7aa2,#e0245e);box-shadow:0 4px 14px rgba(224,36,94,.4),inset 0 1px 0 rgba(255,255,255,.35);color:#fff}
+.st-badge.mega,.st-badge.t0{background:linear-gradient(180deg,#a77bff,#6a2be0);box-shadow:0 4px 14px rgba(123,60,255,.4),inset 0 1px 0 rgba(255,255,255,.35);color:#fff}
+.st-badge.lim{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:var(--tx2)}
+.st-off{flex:none;padding:5px 8px;border-radius:8px;background:#2bd47d;color:#062a17;font:900 11px/1 var(--fb);letter-spacing:.04em;box-shadow:0 4px 12px rgba(43,212,125,.35)}
+
+.st-coin{grid-area:coin;position:relative;display:grid;place-items:center;width:64px;height:64px}
+.st-coin-glow{position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,90,.45),transparent 75%)}
+.st-coin-img{position:relative;width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.st-tier{position:absolute;right:0;bottom:2px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold);font:900 11px/1 var(--fb)}
+
+.st-amt{grid-area:amt;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.st-gc{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;margin:0;line-height:1}
+.st-gc b{font-family:var(--fd);font-weight:800;font-stretch:90%;font-size:24px;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.st-gc span{font:900 12px/1 var(--fb);letter-spacing:.1em;color:var(--gold)}
+.st-sc{display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:0;padding:4px 9px 4px 4px;border-radius:999px;
+  background:rgba(46,204,113,.12);box-shadow:inset 0 0 0 1px rgba(92,230,140,.38);color:var(--st-green);font:800 12px/1.15 var(--fb)}
+.st-sc img{width:18px;height:18px;flex:none}
+.st-sc span{min-width:0;overflow-wrap:anywhere}
+.st-timer{display:inline-flex;align-items:center;gap:6px;margin:0;font:700 11.5px/1 var(--fb);color:var(--tx2)}
+.st-timer i{width:6px;height:6px;border-radius:50%;background:#ff5577;animation:arPulse 1.4s ease-in-out infinite}
+.st-timer b{color:#fff;font-variant-numeric:tabular-nums}
+
+.st-buy{display:contents}
+.st-price{grid-area:price;display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin:0;line-height:1}
+.st-price b{font-family:var(--fd);font-weight:800;font-stretch:92%;font-size:22px;letter-spacing:-.02em;color:var(--cream);font-variant-numeric:tabular-nums}
+.st-price s{font:700 12px/1 var(--fb);color:#9d92c0}
+.ds .st-btn{grid-area:btn;width:100%;min-height:48px;margin-top:14px;font-size:13px}
+.st-btn .ic{transition:transform .25s}
+.st-btn:hover .ic{transform:translateX(4px)}
+.st-btn.is-dis{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#9d92c0;cursor:not-allowed;transform:none}
+.st-card.is-off .st-coin-img{filter:grayscale(.7) drop-shadow(0 6px 12px rgba(0,0,0,.5));opacity:.7}
+
+/* interaction */
+.st-card:active{transform:scale(.985)}
+@media (hover:hover){
+  .st-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px rgba(255,133,248,.55),0 0 30px rgba(254,73,243,.2),0 20px 38px rgba(0,0,0,.42)}
+  .st-card:hover .st-coin-img{transform:rotate(-10deg) scale(1.08)}
+}
+.st-card:focus-within{box-shadow:inset 0 0 0 2px var(--gold),0 0 26px rgba(255,207,90,.2)}
+
+/* --- Best Value: gold frame --- */
+.st-card.is-best{background:linear-gradient(165deg,rgba(110,62,20,.42),rgba(52,22,70,.75) 45%,rgba(20,10,44,.95));box-shadow:inset 0 0 0 1.5px rgba(255,207,90,.6),0 0 30px rgba(255,190,60,.16),0 16px 34px rgba(0,0,0,.36)}
+.st-card.is-best .st-edge,.st-card.is-ult .st-edge,.st-special.tier-2 .st-edge{height:4px;background:var(--st-gold)}
+.ds .st-card.is-best .st-btn,.ds .st-card.is-ult .st-btn{background:linear-gradient(180deg,#fff1c2,#ffcf5a 45%,#f5a623);color:#2a1500;box-shadow:0 10px 26px rgba(255,180,50,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+/* --- Most Popular: hot pink frame --- */
+.st-card.is-pop{box-shadow:inset 0 0 0 1.5px rgba(255,110,160,.7),0 0 32px rgba(224,36,94,.2),0 16px 34px rgba(0,0,0,.36)}
+.st-card.is-pop .st-edge{height:4px;background:linear-gradient(90deg,#ff7aa2,#fe49f3,#ff7aa2)}
+
+/* --- Special offers: welcome tickets with a shine sweep and perforation --- */
+.st-special{background:radial-gradient(90% 70% at 100% 0,rgba(254,73,243,.28),transparent 60%),linear-gradient(160deg,#3b1670,#1b0b3a 70%);box-shadow:inset 0 0 0 1.5px rgba(255,133,248,.45),0 0 28px rgba(254,73,243,.16),0 16px 34px rgba(0,0,0,.38)}
+.st-special::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:skewX(-18deg);animation:stShine 5.5s ease-in-out infinite;animation-delay:calc(var(--d,0ms) + 1s)}
+.st-special .st-btn{position:relative}
+.st-special .st-btn::before,.st-mega .st-btn::before{content:"";position:absolute;left:-14px;right:-14px;top:-8px;border-top:1.5px dashed rgba(255,255,255,.16);pointer-events:none}
+
+/* --- Mega: royal violet and gold --- */
+.st-mega{grid-template-columns:72px minmax(0,1fr) auto;background:radial-gradient(80% 80% at 0 0,rgba(255,190,80,.18),transparent 60%),linear-gradient(160deg,#341260,#170833 75%);
+  box-shadow:inset 0 0 0 1.5px rgba(167,123,255,.5),0 0 30px rgba(123,60,255,.2),0 16px 34px rgba(0,0,0,.4)}
+.st-mega .st-edge{height:4px;background:linear-gradient(90deg,#7b3cff,#ffcf5a,#7b3cff)}
+.st-mega .st-coin{width:72px;height:72px}
+.st-mega .st-coin-img{width:58px;height:58px}
+.st-mega .st-coin-glow{background:radial-gradient(closest-side,rgba(255,207,90,.6),rgba(123,60,255,.3) 60%,transparent)}
+.st-mega .st-gc b{font-size:28px;color:transparent;background:var(--st-gold);-webkit-background-clip:text;background-clip:text}
+.ds .st-mega .st-btn{background:linear-gradient(180deg,#b48cff,#7b3cff 50%,#4d1bb0);box-shadow:0 10px 26px rgba(123,60,255,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.st-card.is-ult{box-shadow:inset 0 0 0 1.5px rgba(255,207,90,.7),0 0 36px rgba(255,190,60,.22),0 16px 34px rgba(0,0,0,.4)}
+
+/* ================= skeleton ================= */
+.st-sk{animation:none}
+.st-sk .st-coin{display:block}
+.st-sk-c,.st-sk-l,.st-sk-b{display:block;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.04) 70%) 0 0/250% 100%;animation:stShim 1.4s linear infinite}
+.st-sk-c{width:56px;height:56px;margin:4px;border-radius:50%}
+.st-sk-l{width:80%;height:14px;border-radius:7px}
+.st-sk-l.s{width:90px;height:20px;border-radius:999px}
+.st-sk-l.m{width:55%;height:20px;border-radius:999px}
+.st-sk-l.p{grid-area:price;width:58px;height:22px}
+.st-sk-b{grid-area:btn;height:48px;margin-top:14px;border-radius:999px}
+
+/* ================= states / legal ================= */
+.st-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 20px;border-radius:20px;text-align:center;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--bd);animation:arUp .5s cubic-bezier(.2,.8,.2,1) backwards}
+.st-state img{width:88px;height:auto;filter:drop-shadow(0 10px 22px rgba(254,73,243,.3));animation:arFloat 5s ease-in-out infinite}
+.st-state-t{font-family:var(--fd);font-weight:800;font-stretch:92%;font-size:20px;line-height:1.15}
+.st-state-s{font-size:14px;line-height:1.45;color:var(--tx2)}
+.ds .st-err .btn{margin-top:4px;min-height:44px}
+.st-foot{display:flex;flex-direction:column;gap:12px}
+.st-legal{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--bd)}
+.st-legal img{width:34px;height:34px;flex:none}
+.st-legal p{font-size:12.5px;line-height:1.55;color:var(--tx2)}
+
+@keyframes stFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes stChest{0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}50%{transform:translate(-50%,-55%) rotate(2deg)}}
+@keyframes stShine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes stShim{from{background-position:100% 0}to{background-position:-150% 0}}
+
+/* ================= larger phones ================= */
+@container page (min-width:400px){
+  .st-hero{padding:24px 22px 22px}
+  .st-hero-art{width:168px;height:168px;right:-14px}
+  .st-jump{width:calc(100% + 44px);margin:0 -22px;padding-inline:22px}
+  .st-card{grid-template-columns:72px minmax(0,1fr) auto;padding:16px 16px 16px 14px}
+  .st-coin{width:72px;height:72px}
+  .st-coin-img{width:58px;height:58px}
+  .st-gc b{font-size:26px}
+  .st-price b{font-size:24px}
+  .st-mega{grid-template-columns:80px minmax(0,1fr) auto}
+  .st-mega .st-coin{width:80px;height:80px}
+  .st-mega .st-coin-img{width:64px;height:64px}
+  .st-mega .st-gc b{font-size:30px}
+}
+
+/* ================= tablet: vertical ticket cards ================= */
+@container page (min-width:600px){
+  .st-hero{grid-template-columns:minmax(0,1fr) 230px;align-items:center;gap:16px;padding:36px 34px 32px}
+  .st-hero-art{position:relative;top:auto;right:auto;grid-column:2;grid-row:1;width:230px;height:230px}
+  .st-hero-c{grid-column:1;grid-row:1}
+  .st-fl.f4{display:block;width:14%;left:10%;bottom:8%;animation-delay:-2.2s}
+  .st-legend{max-width:460px}
+  .st-jump{width:auto;margin:0;padding:2px 0;overflow:visible;flex-wrap:wrap}
+  .st-body{padding-top:32px}
+  .st-sh{margin-bottom:18px}
+
+  .st-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .st-grid-special,.st-grid-mega{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* badge row pinned to the top edge so coins and prices line up across a row whether or not a card has a badge */
+  .st-card,.st-mega{grid-template-columns:minmax(0,1fr);grid-template-areas:"coin" "amt" "price" "btn";justify-items:center;align-content:start;text-align:center;padding:50px 16px 18px}
+  .st-top{position:absolute;top:14px;left:14px;right:14px;margin:0}
+  .st-top:has(.st-off:only-child){justify-content:flex-end}
+  .st-coin,.st-mega .st-coin{width:96px;height:96px;margin:4px 0 10px}
+  .st-coin-img,.st-mega .st-coin-img{width:80px;height:80px;animation:stFloat 6s ease-in-out infinite;animation-delay:calc(var(--d,0ms) * -3)}
+  .st-tier{width:26px;height:26px;font-size:12px}
+  .st-amt{align-items:center}
+  .st-gc{justify-content:center}
+  .st-gc b{font-size:30px}
+  .st-mega .st-gc b{font-size:38px}
+  .st .st-price{position:relative;align-items:center;width:100%;margin-top:16px;padding-top:16px;border-top:1.5px dashed rgba(255,255,255,.14)}
+  /* ticket notches on the perforation */
+  .st-price::before,.st-price::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .st-price::before{left:-26px}.st-price::after{right:-26px}
+  .st-price b{font-size:30px}
+  .st-special .st-btn::before,.st-mega .st-btn::before{display:none}
+  .ds .st-btn{margin-top:12px}
+  .st-sk-l{margin-inline:auto}
+  .st-sk-l.p{width:90px;height:28px;margin-top:18px}
+  .st-sk .st-amt{width:100%;align-items:center}
+  .st-sk-c{width:80px;height:80px;margin:8px}
+  .st-legal{align-items:center;padding:18px 24px}
+}
+
+/* ================= desktop ================= */
+@container page (min-width:1000px){
+  .st-hero{grid-template-columns:minmax(0,1fr) 360px;gap:30px;min-height:380px;margin-top:22px;padding:48px 60px 44px}
+  .st-hero-art{width:340px;height:340px}
+  .st-hero-c{gap:18px}
+  .st-legend li{padding:11px 14px}
+  .st-legend img{width:36px;height:36px}
+  .st-legend b{font-size:13px}
+  .st-legend span{font-size:12.5px}
+  .st-body{padding-top:40px;gap:56px}
+  .st-sh-i{width:46px;height:46px;border-radius:14px}
+  .st-sh-i img{width:30px;height:30px}
+  .st-sh-s{font-size:15px}
+  .st-grid{gap:22px}
+  .st-grid-standard{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .st-grid-mega{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .st-card{padding:54px 20px 22px;border-radius:24px}
+  .st-top{top:16px;left:16px;right:16px}
+  .st-coin,.st-mega .st-coin{width:110px;height:110px}
+  .st-coin-img,.st-mega .st-coin-img{width:92px;height:92px}
+  .st-gc b{font-size:34px}
+  .st-mega .st-gc b{font-size:44px}
+  .st-price b{font-size:34px}
+  .st-price::before{left:-30px}.st-price::after{right:-30px}
+  .st-special{padding-bottom:28px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .st-rays,.st-chest,.st-fl,.st-coin-img,.st-special::before,.st-timer i,.st-sk-c,.st-sk-l,.st-sk-b{animation:none}
+  .st-card,.st-coin-img{transition:none}
+}
