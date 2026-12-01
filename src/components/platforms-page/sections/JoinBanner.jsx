@@ -9,7 +9,7 @@ export default function JoinBanner() {
   return (
     <section className="pg-join ar-rv" aria-labelledby="pg-join-h">
       <i className="bulbs" aria-hidden="true" />
-      <img className="pg-join-art" src="/assets/prop-treasure-chest.webp" alt="" width="180" height="180" loading="lazy" />
+      <img className="pg-join-art" src="/assets/mascot/genie-join-bonus.webp" alt="" width="240" height="270" loading="lazy" />
       <div className="pg-join-tx">
         <span className="kick">{REWARD.label}</span>
         <h2 className="ar-sw-t" id="pg-join-h">Play. Win. <em>Repeat.</em></h2>
