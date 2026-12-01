@@ -6,6 +6,8 @@ const NAV = [
   ['Home', '/'],
   ['Arcade', '/arcade'],
   ['Platforms', '/platforms'],
+  ['Stores', '/stores'],
+  ['Blog', '/blog'],
   ['About', '/about-us'],
 ];
 
