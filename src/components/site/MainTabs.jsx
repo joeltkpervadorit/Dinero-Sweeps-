@@ -8,11 +8,11 @@ import '@/components/site/main-tabs.css';
 /* The three main destinations. `match` decides which tab is lit for the current path. */
 const TABS = [
   { label: 'Casino', href: '/', icon: 'cards', match: (p) => p === '/' },
-  { label: 'Rips', href: '/rips', icon: 'rips', match: (p) => p === '/rips' || p.startsWith('/rips/'), soon: true },
+  { label: 'Redeem', href: '/redeem', icon: 'coin', match: (p) => p === '/redeem' },
   { label: 'Arcade', href: '/platforms', icon: 'joystick', match: (p) => p === '/platforms' || p.startsWith('/platforms/') },
 ];
 
-/* Casino · Rips · Arcade switcher: a slim strip above every page's header. Mounted once in the root layout so it
+/* Casino · Redeem · Arcade switcher: a slim strip above every page's header. Mounted once in the root layout so it
    survives route changes and the selected-tab pill slides between tabs. */
 export default function MainTabs() {
   const pathname = usePathname() || '/';
