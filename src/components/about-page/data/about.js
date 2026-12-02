@@ -4,14 +4,13 @@
    Company / operator and contact details are not confirmed for Dinero Sweeps (the shared footer marks them
    "pending confirmation"), so they are shown the same way here instead of being copied from another brand. */
 
-const next = '?next=/about-us';
 
 export const ROUTES = {
   home: '/',
   arcade: '/arcade',
   platforms: '/platforms',
-  signup: `/signup${next}`,
-  login: `/login${next}`,
+  signup: '/lobby', // Sign up / Log in land on the lobby (no auth backend yet)
+  login: '/lobby',
 };
 
 /* Footer tag (AppShell) + Why Play lead + new player reward (signup promo panel). */

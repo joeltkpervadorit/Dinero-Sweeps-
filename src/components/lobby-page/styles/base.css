@@ -1,0 +1,54 @@
+/* Design tokens, resets and the shared .btn — from the Dinero Sweeps design system (v6). */
+/* ============ Dinero Sweeps — "Three Wishes" (v6) · mobile-first ============ */
+.ds.hmp{container:page/inline-size;--night:#0d0820;--plum:#1b0f3a;--pink:#fe49f3;--pink2:#ff85f8;--mag:#b303a9;--vio:#7b3cff;--gold:#ffcf5a;--gold2:#f5a623;--cream:#fff4dc;--tx2:#c9bfe6;--bd:rgba(255,255,255,.09);
+  --fd:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--fs:"Instrument Serif",Georgia,serif;--fb:Figtree,system-ui,sans-serif;
+  --btn:linear-gradient(180deg,#ff85f8 0%,#fe49f3 50%,#b303a9 100%);--bgc:#0d0820;
+  position:relative;overflow:clip;background:var(--bgc);transition:background-color 1s ease;color:#fff;font-family:var(--fb);font-weight:500;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.ds.hmp[data-world="2"]{--bgc:#170a22}
+.ds.hmp[data-world="3"]{--bgc:#0b1030}
+.hmp *,.hmp *::before,.hmp *::after{box-sizing:border-box}
+.hmp p,.hmp h1,.hmp h2,.hmp h3,.hmp ul,.hmp ol,.hmp dl,.hmp dd,.hmp figure{margin:0;padding:0}
+.hmp ul,.hmp ol{list-style:none}
+.hmp a{text-decoration:none;color:inherit}
+.hmp img{max-width:100%}
+.hmp .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hmp .tg{position:absolute;opacity:0;pointer-events:none}
+.hmp .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hmp .wrap{padding-inline:20px;max-width:1240px;margin-inline:auto}
+.hmp main{position:relative;z-index:1}
+.hmp .sec{position:relative;padding-block:clamp(48px,13cqw,60px)}
+
+/* ---- type ---- */
+.hmp .kick{display:inline-flex;align-items:center;gap:8px;font:700 11px/1.2 var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.hmp .kick::before{content:"";width:9px;height:9px;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.hmp .h2{font-family:var(--fd);font-weight:800;font-stretch:90%;font-size:clamp(40px,12cqw,72px);line-height:.94;letter-spacing:-.03em;text-wrap:balance}
+.hmp .h2 em,.hmp .hx-t em,.hmp .wish-t em,.hmp .h3 em{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--gold)}
+.hmp .h2 em{font-size:1.08em}
+.hmp .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hmp .ln>i{display:block;font-style:normal}
+.hmp .h3{font-family:var(--fd);font-weight:800;font-stretch:92%;font-size:28px;line-height:1;letter-spacing:-.025em}
+.hmp .lead{color:var(--tx2);font-size:clamp(14.5px,3.8cqw,15.5px);line-height:1.55;max-width:34em;text-wrap:pretty}
+.hmp .sh{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.hmp .lnk{display:inline-flex;align-items:center;gap:8px;font:700 14px/1 var(--fb);letter-spacing:.04em;color:var(--pink2);padding:10px 0;min-height:44px}
+.hmp .lnk .ic{transition:transform .25s}
+.hmp .lnk:hover .ic{transform:translateX(4px)}
+
+/* ---- buttons ---- */
+.hmp .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--btn);color:#fff;font:800 14px/1 var(--fb);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 28px rgba(254,73,243,.35),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .2s,box-shadow .2s}
+.hmp .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(254,73,243,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+.hmp .btn:active{transform:scale(.97)}
+.hmp .btn.gh{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);color:#fff}
+.hmp .btn.gh:hover{box-shadow:inset 0 0 0 1.5px var(--pink2)}
+.hmp .btn.sm{min-height:42px;padding:0 18px;font-size:13px}
+@container page (min-width:1000px){
+.hmp .btn{min-height:54px;padding:0 28px;font-size:15px}
+.hmp .btn.sm{min-height:42px;padding:0 18px;font-size:13px}
+}
+/* ticker (from landing) */
+.hmp .tick{position:relative;z-index:2;overflow:hidden;padding:13px 0;background:var(--pink);color:#1a0326;transform:rotate(-1.6deg) scale(1.04);box-shadow:0 10px 40px rgba(254,73,243,.35)}
+.hmp .tick-in{display:flex;width:max-content;will-change:transform}
+.hmp .tick-tr{display:flex;flex:none;animation:hmq 26s linear infinite}
+.hmp .tick span{display:inline-flex;align-items:center;gap:18px;padding-right:18px;font-family:var(--fd);font-weight:800;font-stretch:90%;font-size:19px;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.hmp .tick span::after{content:"";width:12px;height:12px;background:currentColor;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes hmq{to{transform:translateX(-50%)}}
+@container page (min-width:700px){.hmp .tick span{font-size:26px}.hmp .tick{padding:16px 0}}
