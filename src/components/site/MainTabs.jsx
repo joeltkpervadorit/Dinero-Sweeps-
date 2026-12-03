@@ -7,7 +7,7 @@ import '@/components/site/main-tabs.css';
 
 /* The three main destinations. `match` decides which tab is lit for the current path. */
 const TABS = [
-  { label: 'Casino', href: '/', icon: 'cards', match: (p) => p === '/' },
+  { label: 'Casino', href: '/', icon: 'cards', match: (p) => p === '/' || p === '/lobby' },
   { label: 'Redeem', href: '/redeem', icon: 'coin', match: (p) => p === '/redeem' },
   { label: 'Arcade', href: '/arcade', icon: 'joystick', match: (p) => p === '/arcade' || p.startsWith('/arcade/') || p === '/platforms' || p.startsWith('/platforms/') },
 ];

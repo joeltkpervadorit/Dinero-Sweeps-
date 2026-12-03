@@ -4,13 +4,12 @@
    ({ id, name, category, badge, image }) and uses the artwork already in /public/assets, so it can be swapped
    for API data without touching the components. */
 
-const next = '?next=/arcade';
 
 export const ROUTES = {
   home: '/',
   arcade: '/arcade',
-  signup: `/signup${next}`,
-  login: `/login${next}`,
+  signup: '/lobby', // Sign up / Log in land on the lobby (no auth backend yet)
+  login: '/lobby',
   platforms: '/platforms',
 };
 

@@ -42,8 +42,11 @@ export const EXCLUSIVE_PLATFORMS = [
   { id: 'dragon-fury', name: 'Dragon Fury', image: '/assets/platforms/exclusive/dragon-fury.jpg' },
 ];
 
+export const LOBBY_HREF = '/lobby';
+
 /* Guest auth links that return the visitor to the page they came from. */
 export const authRoutes = (next) => ({
-  signup: `/signup?next=${next}`,
-  login: `/login?next=${next}`,
+  // No auth backend yet: Sign up / Log in go straight to the lobby.
+  signup: LOBBY_HREF,
+  login: LOBBY_HREF,
 });
