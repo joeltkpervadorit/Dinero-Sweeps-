@@ -2,11 +2,23 @@
 
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
+import Sprite from './Sprite'
 import { BOTTOM_NAV } from '../data/home'
 
-// CSS bottom bar. Icons live in /lobby/ui/nav/{name}-p.webp (purple, idle) and -g.webp (gold, active).
-// Tapping an item turns it gold and plays a pop burst. Routes come from data/home.js → BOTTOM_NAV.
-const ICONS = ['menu', 'casino', 'arcade', 'store', 'redeem']
+// CSS bottom bar. Side items use full-colour lobby icons (sprite) — the chat bubble is drawn inline.
+// The center item keeps its lamp art: /lobby/ui/nav/arcade-p.webp (idle) and -g.webp (gold, active).
+// Tapping an item highlights it and plays a pop burst. Labels / routes / icons come from data/home.js → BOTTOM_NAV.
+const ChatIcon = () => (
+  <svg className="bn-chat" viewBox="0 0 48 48" aria-hidden="true">
+    <defs>
+      <linearGradient id="bnChatB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c58bff" /><stop offset=".55" stopColor="#7b3cff" /><stop offset="1" stopColor="#4a1cb0" /></linearGradient>
+      <linearGradient id="bnChatR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff1b8" /><stop offset=".5" stopColor="#f6c552" /><stop offset="1" stopColor="#a86512" /></linearGradient>
+    </defs>
+    <path d="M24 6C13.5 6 5 13 5 21.6c0 4.9 2.8 9.3 7.2 12.1L10.5 42l8.7-5.1c1.5.3 3.1.4 4.8.4 10.5 0 19-7 19-15.7S34.5 6 24 6z" fill="url(#bnChatB)" stroke="url(#bnChatR)" strokeWidth="2.6" strokeLinejoin="round" />
+    <path d="M13 15c2.5-3.2 6.5-5 11-5" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="2.4" strokeLinecap="round" />
+    <circle cx="16" cy="22" r="2.8" fill="#ffe08a" /><circle cx="24" cy="22" r="2.8" fill="#ffe08a" /><circle cx="32" cy="22" r="2.8" fill="#ffe08a" />
+  </svg>
+)
 
 export default function BottomNav() {
   const path = usePathname()
@@ -17,7 +29,7 @@ export default function BottomNav() {
 
   return (
     <nav className="bnv" aria-label="Quick menu">
-      {BOTTOM_NAV.map(([label, href], i) => {
+      {BOTTOM_NAV.map(([label, href, icon], i) => {
         const on = i === active
         return (
           <a
@@ -28,8 +40,12 @@ export default function BottomNav() {
             onPointerDown={() => { setPicked(i); setPop(p => p + 1) }}
           >
             <span className="bn-ic" key={on ? `on${pop}` : 'off'}>
-              <img className="bn-p" src={`/lobby/ui/nav/${ICONS[i]}-p.webp`} alt="" width="160" height="160" />
-              <img className="bn-g" src={`/lobby/ui/nav/${ICONS[i]}-g.webp`} alt="" width="160" height="160" />
+              {i === 2 ? (
+                <>
+                  <img className="bn-p" src="/lobby/ui/nav/arcade-p.webp" alt="" width="160" height="160" />
+                  <img className="bn-g" src="/lobby/ui/nav/arcade-g.webp" alt="" width="160" height="160" />
+                </>
+              ) : icon === 'chat' ? <ChatIcon /> : <Sprite kind="i" i={icon} />}
               {on && <i className="bn-burst" aria-hidden="true" />}
             </span>
             <b>{label}</b>

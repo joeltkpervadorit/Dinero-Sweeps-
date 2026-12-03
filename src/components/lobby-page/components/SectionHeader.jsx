@@ -5,12 +5,12 @@ import Icon from './Icon'
 import { ROUTES } from '../data/home'
 
 // Section title row: glossy icon + title (children = JSX with an <em> accent word) + optional "See all" link or prev/next arrows.
-export default function SectionHeader({ icon, children, seeAll = false, arrows = null }) {
+export default function SectionHeader({ icon, children, seeAll = false, allHref = ROUTES.arcade, arrows = null }) {
   return (
     <header className="hs-h">
       <Sprite kind="i" i={icon} className="hs-ic" />
       <h2>{children}</h2>
-      {seeAll && <a className="hs-all" href={ROUTES.arcade}>See all</a>}
+      {seeAll && <a className="hs-all" href={allHref}>See all</a>}
       {arrows && (
         <span className="hs-ctl">
           <a href={ROUTES.arcade}>All</a>
