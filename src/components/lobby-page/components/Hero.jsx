@@ -14,7 +14,7 @@ export default function Hero({ happyHourEndsAt }) {
       <div className="hh-tr" ref={track}>
         {/* 1 · Happy Hour */}
         <article className={`hh-s hy${on(0)}`}>
-          <img className="hy-bg" src="/lobby/hero/happy-hour.webp" alt="" width="1200" height="825" />
+          <img className="hy-bg" src="/lobby/hero/happy-hour.webp" alt="" width="1200" height="825" fetchPriority="high" />
           <div className="hh-tx hy-tx">
             <span className="hy-live"><i />Live now</span>
             <h1 className="hy-t">Happy Hour</h1>

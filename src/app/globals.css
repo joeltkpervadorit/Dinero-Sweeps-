@@ -1,3 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Dark page edge-to-edge on every route (incl. iPhone safe areas / overscroll), not only when the landing CSS is loaded. */
+html,body{margin:0;padding:0;background:#0d0820}

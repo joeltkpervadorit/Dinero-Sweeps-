@@ -1,11 +1,14 @@
 'use client'
 
-// Fixed background layers behind the page: gradient "worlds" that crossfade as sections scroll by, plus the floating-coins canvas.
-export const WORLDS = ['sunset', 'stars', 'aurora', 'palace', 'water', 'mist']
+// Fixed background behind the lobby: the same backdrop as the landing page (night base, pink/violet glows,
+// slow drifting clouds), plus the floating-coins canvas.
 export default function WorldLayers() {
   return (
     <>
-      <div className="wb" aria-hidden="true">{WORLDS.map((w) => <i key={w} className={`w-${w}`} data-w={w} />)}</div>
+      <div className="la" aria-hidden="true">
+        <i className="la-a1" /><i className="la-a2" />
+        <div className="la-cl"><b className="k1" /><b className="k2" /><b className="k3" /><b className="k4" /></div>
+      </div>
       <canvas className="wc" aria-hidden="true" />
     </>
   )
