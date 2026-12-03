@@ -17,7 +17,7 @@ export default function SiteNavHeader({ current }) {
   const auth = authRoutes(current);
   return (
     <header className="hd ar-hd">
-      <Link className="logo" href="/" aria-label="Dinero Sweeps home"><img src="/assets/logo-neon.png" alt="Dinero Sweeps" width={440} height={304} /></Link>
+      <Link className="logo" href="/" aria-label="Dinero Sweeps home"><img src="/assets/logo-neon.png" alt="Dinero Sweeps" width={460} height={316} /></Link>
       <nav className="ar-pn" aria-label="Main">
         {NAV.map(([label, href]) => (
           <Link key={href} href={href} aria-current={href === current ? 'page' : undefined}>{label}</Link>

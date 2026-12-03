@@ -33,7 +33,7 @@ export default function BlogCard({ post, lead = false, index = 0 }) {
             onError={() => setState('error')}
           />
         ) : (
-          <span className="bl-ph" aria-hidden="true"><img src="/assets/logo-neon.png" alt="" width="440" height="304" /></span>
+          <span className="bl-ph" aria-hidden="true"><img src="/assets/logo-neon.png" alt="" width="460" height="316" /></span>
         )}
         {lead ? <span className="bl-flag">Latest</span> : null}
       </div>

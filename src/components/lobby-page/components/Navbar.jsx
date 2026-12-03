@@ -10,7 +10,7 @@ export default function Navbar({ balance = '0.00', avatar = 24, active = 'Lobby'
   return (
     <header className="hn">
       <div className="hn-r">
-        <a className="hn-logo" href={ROUTES.lobby} aria-label="Dinero Sweeps home"><img src="/lobby/brand/logo-neon.webp" alt="Dinero Sweeps" width="208" height="144" fetchPriority="high" /></a>
+        <a className="hn-logo" href={ROUTES.lobby} aria-label="Dinero Sweeps home"><img src="/lobby/brand/logo-neon.webp" alt="Dinero Sweeps" width="460" height="316" fetchPriority="high" /></a>
         <nav className="hn-lk" aria-label="Main">{links}</nav>
         <span className="hn-sp" />
         <button className="hn-ib" type="button" aria-label="Search" onClick={onSearch}><Icon name="search" /></button>
