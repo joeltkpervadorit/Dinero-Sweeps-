@@ -1,5 +1,6 @@
 import './globals.css';
 import MainTabs from '@/components/site/MainTabs.jsx';
+import GemScrollbar from '@/components/site/GemScrollbar.jsx';
 
 export const metadata = {
   title: 'Dinero Sweeps | Free-to-Play Social Casino',
@@ -36,6 +37,7 @@ export default function RootLayout({ children }) {
       <body>
         <MainTabs />
         {children}
+        <GemScrollbar />
       </body>
     </html>
   );

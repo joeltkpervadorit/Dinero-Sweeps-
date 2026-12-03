@@ -1,0 +1,30 @@
+/* Hide the browser's own page scrollbar; GemScrollbar draws ours. Inner scrollers keep their own rules. */
+html,body{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;background:transparent;display:none}
+
+/* Invisible track: only the gem shows, its flat right side flush with the screen edge. The strip stays clickable. */
+.gsb{--w:26px;--gem-w:26px;--gem-h:94px;
+  position:fixed;top:0;right:0;bottom:0;width:var(--w);z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;touch-action:none;user-select:none}
+.gsb[data-show="true"]{opacity:1;pointer-events:auto;cursor:pointer}
+
+.gsb-gem{position:absolute;top:0;right:0;width:var(--gem-w);height:var(--gem-h);
+  transform:translate3d(0,0,0);will-change:transform;cursor:grab;touch-action:none;
+  background:url('/assets/scroll-gem.webp?v=2') right center/contain no-repeat;
+  filter:drop-shadow(0 0 4px rgba(255,205,70,.95)) drop-shadow(0 0 10px rgba(255,170,40,.6));
+  animation:gsb-shine 2.6s ease-in-out infinite}
+.gsb-gem:hover,.gsb[data-drag] .gsb-gem{filter:drop-shadow(0 0 6px rgba(255,220,110,1)) drop-shadow(0 0 16px rgba(255,180,50,.85)) brightness(1.12)}
+.gsb[data-drag] .gsb-gem{cursor:grabbing}
+
+@keyframes gsb-shine{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(255,205,70,.95)) drop-shadow(0 0 10px rgba(255,170,40,.6))}
+  50%{filter:drop-shadow(0 0 7px rgba(255,225,120,1)) drop-shadow(0 0 16px rgba(255,180,50,.85)) brightness(1.1)}}
+.gsb-gem:hover,.gsb[data-drag] .gsb-gem{animation:none}
+
+/* Touch screens: slimmer, and only the gem takes touches so the strip never blocks taps at the page edge. */
+@media (pointer:coarse){
+  .gsb{--w:18px;--gem-w:18px;--gem-h:65px}
+  .gsb[data-show="true"]{pointer-events:none}
+  .gsb[data-show="true"] .gsb-gem{pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){.gsb-gem{animation:none}}
