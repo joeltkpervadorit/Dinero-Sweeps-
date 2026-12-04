@@ -1,5 +1,5 @@
 .hmp .nf{position:relative;overflow:hidden;color:#fff;background:#0a0420 url("/lobby/footer/bg-mobile.jpg") center bottom/cover no-repeat;border-top:1px solid var(--bd)}
-.hmp .nf-in{position:relative;max-width:1240px;margin:0 auto;padding:28px 16px 28px;display:flex;flex-direction:column}
+.hmp .nf-in{position:relative;max-width:1240px;margin:0 auto;padding:20px 16px 20px;display:flex;flex-direction:column}
 .hmp .nf-pay{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px}
 .hmp .nf-pay img{height:30px;width:auto}
 .hmp .nf-pay .nf-sm{height:26px}
@@ -45,6 +45,6 @@
 .hmp .nf-pay img,.hmp .nf-pay .nf-sm{height:40px;width:40px}
 .hmp .nf-pay{gap:10px}
 @container page (min-width:1000px){.hmp .nf-pay img,.hmp .nf-pay .nf-sm{height:48px;width:48px}.hmp .nf-pay{gap:14px}}
-@container page (max-width:639px){.hmp .nf-in{padding-bottom:max(28px,env(safe-area-inset-bottom))}}@container page (max-width:639px){.hmp .nf-cl{padding-right:4px}.hmp .nf-ca{gap:8px}.hmp .nf-ca[href^="mailto"]{font-size:min(11.5px,2.9cqw);letter-spacing:-.01em}}
+@container page (max-width:639px){.hmp .nf-in{padding-bottom:max(20px,env(safe-area-inset-bottom))}}@container page (max-width:639px){.hmp .nf-cl{padding-right:4px}.hmp .nf-ca{gap:8px}.hmp .nf-ca[href^="mailto"]{font-size:min(11.5px,2.9cqw);letter-spacing:-.01em}}
 
 .hmp .nf{font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.55;position:relative;z-index:1}

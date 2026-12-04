@@ -27,7 +27,7 @@ export default function CategoryBar({ active = 'Lobby', onSearch }) {
     <div className={`cb${open ? ' cb-on' : ''}`}>
       <p className="cb-note">No purchase required to participate in the sweepstakes. Void where prohibited by law.</p>
       <div className="cb-in">
-        <button className="cb-se" type="button" aria-label="Search games" aria-expanded={open} onClick={() => setOpen(true)}><Icon name="search" /></button>
+        <button className="cb-se" type="button" aria-label="Search games" aria-expanded={open} onClick={() => setOpen(true)}><Icon name="search" /><span>Search games...</span></button>
         <form className="cb-f" role="search" onSubmit={submit} hidden={!open}>
           <input ref={input} type="search" placeholder="Search games or providers…" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && close()} aria-label="Search games or providers" />
           <button className="cb-x" type="button" aria-label="Close search" onClick={close}><Icon name="close" /></button>

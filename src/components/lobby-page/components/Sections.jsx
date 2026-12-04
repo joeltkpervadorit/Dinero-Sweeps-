@@ -36,7 +36,7 @@ export function RecentWinners() {
 // Ranked shelf with big neon numbers. Default = Top 10 games (top10.webp art); TopFish passes fish games with portrait covers.
 export function Top10({ title = <>Top 10 <em>games</em></>, icon = ICON.top10, items = TOP10, kind = 't', href = ROUTES.arcade, className = '' }) {
   return (
-    <section className={`hs ${className}`.trim()}>
+    <section className={`hs hs-rank ${className}`.trim()}>
       <SectionHeader icon={icon} seeAll allHref={href}>{title}</SectionHeader>
       <div className="hs-tr">
         {items.map(([name, cat, art], k) => (
