@@ -9,19 +9,21 @@ import Atmosphere from '@/components/landing-page/sections/Atmosphere.jsx';
 import Hero from '@/components/landing-page/sections/Hero.jsx';
 import Ticker from '@/components/landing-page/sections/Ticker.jsx';
 import WishOne from '@/components/landing-page/sections/WishOne.jsx';
-import Platforms from '@/components/landing-page/sections/Platforms.jsx';
+import NoPurchase from '@/components/landing-page/sections/NoPurchase.jsx';
+import SlotGames from '@/components/landing-page/sections/SlotGames.jsx';
+import FishingGames from '@/components/landing-page/sections/FishingGames.jsx';
+import ExclusivePlatforms from '@/components/landing-page/sections/ExclusivePlatforms.jsx';
 import GameLobby from '@/components/landing-page/sections/GameLobby.jsx';
 import WishTwo from '@/components/landing-page/sections/WishTwo.jsx';
 import WhyPlay from '@/components/landing-page/sections/WhyPlay.jsx';
-import Promotions from '@/components/landing-page/sections/Promotions.jsx';
 import HowToPlay from '@/components/landing-page/sections/HowToPlay.jsx';
 import Doors from '@/components/landing-page/sections/Doors.jsx';
+import Testimonials from '@/components/landing-page/sections/Testimonials.jsx';
 import Leaderboard from '@/components/landing-page/sections/Leaderboard.jsx';
 import WishThree from '@/components/landing-page/sections/WishThree.jsx';
 import TrustFeatures from '@/components/landing-page/sections/TrustFeatures.jsx';
 import Faq from '@/components/landing-page/sections/Faq.jsx';
 import FollowUs from '@/components/landing-page/sections/FollowUs.jsx';
-import Disclaimer from '@/components/landing-page/sections/Disclaimer.jsx';
 import SiteFooter from '@/components/landing-page/sections/SiteFooter.jsx';
 import Mascot from '@/components/landing-page/mascot/Mascot.jsx';
 import GenieSmoke from '@/components/landing-page/GenieSmoke/GenieSmoke.jsx';
@@ -38,24 +40,27 @@ export default function LandingShell() {
         <main>
           <Atmosphere />
           <Hero />
+          <ExclusivePlatforms />
+          <FishingGames />
+          <SlotGames />
           <Ticker />
           <WishOne />
-          <Platforms />
           <GameLobby />
           <div className="c2">
             <WishTwo />
             <WhyPlay />
-            <Promotions />
+            <NoPurchase />
             <HowToPlay />
+            <TrustFeatures />
             <Doors />
+            <Testimonials />
+            <Faq />
             <Leaderboard />
           </div>
           <div className="c3">
             <WishThree />
-            <TrustFeatures />
-            <Faq />
             <FollowUs />
-            <Disclaimer />
+
           </div>
         </main>
         <SiteFooter />

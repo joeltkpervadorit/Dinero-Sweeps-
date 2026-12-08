@@ -1,3 +1,38 @@
+const FAQS = [
+  {
+    q: "What is Dinero Sweeps?",
+    a: "Dinero Sweeps is an online sweepstakes-style gaming platform with slots, arcade-style games and more, playable on mobile, tablet and desktop in any modern browser.",
+  },
+  {
+    q: "Is Dinero Sweeps a legitimate sweepstakes platform?",
+    a: "Dinero Sweeps is designed to run as a sweepstakes promotion with published Official Rules, a free method of entry and identity verification before any redemption. Full rules and sponsor details will be published once they have been confirmed.",
+  },
+  {
+    q: "What are Gold Coins and Sweeps Coins?",
+    a: "Gold Coins (GC) are virtual coins for entertainment play only and have no cash value. Sweeps Coins (SC) are promotional credits that may be redeemed for prizes, subject to verification and eligibility requirements.",
+  },
+  {
+    q: "Who is eligible, and where is it available?",
+    a: "You must be 18 or older, and some states may require a higher minimum age. Sweeps Coins promotions are limited to eligible jurisdictions and are void where prohibited by law. The current list will be published in the Official Rules.",
+  },
+  {
+    q: "How do I verify my account (KYC)?",
+    a: "Identity verification is required before any redemption. You will be asked to provide a valid government-issued ID and may be asked for further documents. Steps and timing will be confirmed with account launch.",
+  },
+  {
+    q: "How do I redeem my Sweeps Coins?",
+    a: "Once your account is verified, redemption requests are made from your account. Available payout methods, limits and delivery times will be published once they have been confirmed.",
+  },
+  {
+    q: "Is any purchase required to play or win?",
+    a: "No purchase is necessary to enter or win in an eligible sweepstakes. A free alternative method of entry will be described in the Official Rules once confirmed.",
+  },
+  {
+    q: "How do I contact support?",
+    a: "Support contact details will be listed here once confirmed. Account creation is not currently available on this landing page.",
+  },
+];
+
 export default function Faq() {
   return (
     <section className="sec wrap faq" id="faq" aria-label="Frequently Asked Questions">
@@ -7,26 +42,12 @@ export default function Faq() {
         <span className="lnk">Landing page FAQ <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" /></svg></span>
       </div>
       <div className="fqs">
-        <details className="fq">
-          <summary>What devices can I play Dinero Sweeps on?<span className="fq-i" aria-hidden="true" /></summary>
-          <p>Dinero Sweeps works on mobile, tablet, and desktop — any device with a modern web browser.</p>
-        </details>
-        <details className="fq">
-          <summary>Can I install Dinero Sweeps on my device?<span className="fq-i" aria-hidden="true" /></summary>
-          <p>Yes. On mobile, use your browser&apos;s &quot;Add to Home Screen&quot; option. On desktop Chrome, use &quot;Install app&quot; from the menu when available.</p>
-        </details>
-        <details className="fq">
-          <summary>Is Dinero Sweeps free to play?<span className="fq-i" aria-hidden="true" /></summary>
-          <p>Participation, purchase, and offer terms will be published once they have been confirmed.</p>
-        </details>
-        <details className="fq">
-          <summary>How do I create an account?<span className="fq-i" aria-hidden="true" /></summary>
-          <p>Account creation is not currently available on this landing page. Account details and bonus availability require a future confirmed integration.</p>
-        </details>
-        <details className="fq">
-          <summary>What is the minimum age to play?<span className="fq-i" aria-hidden="true" /></summary>
-          <p>You must be 18 years of age or older to participate. Some states may require a higher minimum age. Void where prohibited by law.</p>
-        </details>
+        {FAQS.map(({ q, a }) => (
+          <details className="fq" key={q}>
+            <summary>{q}<span className="fq-i" aria-hidden="true" /></summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

@@ -4,10 +4,10 @@ import RubLamp from '@/components/landing-page/components/RubLamp.jsx';
 
 const platformLabels = Array.from({ length: 11 }, (_, index) => `Platform details pending ${index + 1}`);
 const pageLinks = [
-  ['Blog', '#lobby'], ['Promotions', '#promotions'], ['FAQ', '#faq'],
-  ['Responsible Gaming', '#faq'], ['Help Center', '#faq'],
-  ['Stores', '#lobby'], ['Providers', '#platforms'], ['VIP information pending', null],
-  ['Game Lobby', '#lobby'], ['Support details pending', null],
+  ['Blog', '#lobby'], ['About Us', '#faq'], ['Terms and Conditions', null],
+  ['Sweepstakes Rules', null], ['Privacy Policy', null],
+  ['Cookie Policy', null], ['Responsible Gaming Policy', '#faq'], ['AMOE', null],
+  ['AML Policy', null], ['Rips Rules', null],
 ];
 
 function Chevron({ className = 'nf-ch', small = true }) {

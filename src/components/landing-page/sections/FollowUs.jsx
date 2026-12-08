@@ -8,7 +8,7 @@ export default function FollowUs() {
       </div>
       <div className="fol-c">
         <h2 className="sr">Follow us now</h2>
-        <p className="lead">Official social profiles will be linked here when they are confirmed.</p>
+        <p className="lead">Follow Us Now! Get offers, jump into competitions and connect with players just like you. Official social links will be added when confirmed.</p>
         <SocialLinks className="soc" />
       </div>
     </section>

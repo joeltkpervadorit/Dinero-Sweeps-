@@ -3,7 +3,7 @@ export default function Leaderboard() {
     <section className="sec wrap lbs" aria-label="Leaderboard">
       <div className="sh">
         <span className="kick">Leaderboard</span>
-        <h2 className="h2 rv"><span className="ln"><i>The <em>leaderboard</em></i></span></h2>
+        <h2 className="h2 rv"><span className="ln"><i>See the <em>latest wins</em></i></span><span className="ln"><i>as they happen</i></span></h2>
       </div>
       <div className="lb">
         <input type="radio" name="lbt" id="lb1" className="tg" aria-label="All" defaultChecked />
