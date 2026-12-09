@@ -698,3 +698,6 @@
 .hmp .sm-chev.up{transform:rotate(180deg)}
 .hmp .sm-sub{margin-top:2px;padding:2px 0 4px;border-top:1px solid rgba(255,255,255,.06)}
 @media (prefers-reduced-motion:reduce){.hmp .sm-p,.hmp .sm-bd{transition:none}}
+
+/* Global bottom bar wrapper (site/AuthedNav): takes no space, lets the fixed bar/menu escape its box */
+.ds.hmp.authed-nav{position:fixed;left:0;right:0;bottom:0;height:0;z-index:70;overflow:visible;background:none;transition:none}

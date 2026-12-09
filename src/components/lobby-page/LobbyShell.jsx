@@ -17,7 +17,6 @@ import Picker from './components/Picker'
 import Leaderboard from './components/Leaderboard'
 import Tournaments from './components/Tournaments'
 import Footer from './components/Footer'
-import BottomNav from './components/BottomNav'
 import useReveal from './hooks/useReveal'
 import scrollFx from './effects/scrollFx'
 import { makeCardIds, ICON } from './data/home'
@@ -56,7 +55,6 @@ export default function LobbyShell() {
         <div className="duo"><Picker /><Leaderboard /></div>
       </main>
       <Footer />
-      <BottomNav />
     </div>
   )
 }

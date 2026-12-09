@@ -2,6 +2,7 @@ import './globals.css';
 import MainTabs from '@/components/site/MainTabs.jsx';
 import GemScrollbar from '@/components/site/GemScrollbar.jsx';
 import AuthModal from '@/components/site/auth/AuthModal.jsx';
+import AuthedNav from '@/components/site/AuthedNav.jsx';
 
 export const metadata = {
   title: 'Dinero Sweeps | Free-to-Play Social Casino',
@@ -40,6 +41,7 @@ export default function RootLayout({ children }) {
         {children}
         <GemScrollbar />
         <AuthModal />
+        <AuthedNav />
       </body>
     </html>
   );
