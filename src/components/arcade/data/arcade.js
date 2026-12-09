@@ -22,6 +22,17 @@ export const CATEGORIES = [
   { id: 'slots', title: 'Slots', icon: 'slot', match: (g) => g.category === 'slots' },
   { id: 'fish-tables', title: 'Fish Tables', icon: 'fish', match: (g) => g.category === 'fish-tables' },
   { id: 'table-games', title: 'Table Games', icon: 'cards', match: (g) => g.category === 'table-games' },
+  // Side-menu destinations: reachable via ?category= but not shown as tabs. Ones with no games yet show the empty state.
+  { id: 'favorites', title: 'Favorites', icon: 'star', hidden: true, match: () => false },
+  { id: 'live-casino', title: 'Live Casino', icon: 'cards', hidden: true, match: (g) => g.badge === 'Live' },
+  { id: 'video-slots', title: 'Video Slots', icon: 'slot', hidden: true, match: (g) => g.category === 'slots' },
+  { id: 'stream-games', title: 'Stream Games', icon: 'cards', hidden: true, match: () => false },
+  { id: 'crash', title: 'Crash Game', icon: 'flame', hidden: true, match: () => false },
+  { id: 'instant-win', title: 'Instant Win', icon: 'flame', hidden: true, match: () => false },
+  { id: 'keno', title: 'Keno', icon: 'cards', hidden: true, match: () => false },
+  { id: 'lottery', title: 'Lottery', icon: 'cards', hidden: true, match: () => false },
+  { id: 'scratch-cards', title: 'Scratch Cards', icon: 'cards', hidden: true, match: () => false },
+  { id: 'bingo', title: 'Bingo', icon: 'cards', hidden: true, match: () => false },
 ];
 
 export const CATEGORY_LABEL = { slots: 'Slots', 'fish-tables': 'Fish Tables', 'table-games': 'Table Games' };

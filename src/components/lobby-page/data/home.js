@@ -6,7 +6,7 @@
 // Real routes of the site. The lobby is the page shown after Log in / Sign up.
 export const ROUTES = {
   lobby: '/lobby', landing: '/', arcade: '/arcade', platforms: '/platforms', stores: '/stores',
-  redeem: '/redeem', about: '/about-us', blog: '/blog',
+  redeem: '/redeem', about: '/about-us', blog: '/blog', referral: '/referral',
   slots: '/arcade?category=slots', table: '/arcade?category=table-games', fishing: '/arcade?category=fish-tables',
 }
 export const NAV_LINKS = [['Lobby', ROUTES.lobby], ['Slots', ROUTES.slots], ['Live', ROUTES.table], ['Table', ROUTES.table], ['Fishing', ROUTES.fishing], ['Promotions', ROUTES.stores], ['Tournaments', ROUTES.arcade]]
@@ -31,7 +31,7 @@ export const WINNERS = ['1,240.50', '860.00', '3,115.75', '412.20', '2,050.00', 
 
 export const PROMOS = [
   { img: '/lobby/promos/daily-treasure.webp', title: 'Daily treasure', href: ROUTES.arcade, line: 'Open your chest every day', cta: 'Claim' },
-  { img: '/lobby/promos/refer-friend.webp', title: 'Refer a friend', href: ROUTES.about, line: 'Share the magic, get rewarded', cta: 'Invite' },
+  { img: '/lobby/promos/refer-friend.webp', title: 'Refer a friend', href: ROUTES.referral, line: 'Share the magic, get rewarded', cta: 'Invite' },
   { img: '/lobby/promos/vip-club.webp', title: 'VIP club', href: ROUTES.about, line: 'Exclusive perks for members', cta: 'Join' },
 ]
 // Tournaments: live ones show "Ends in", others "Starts in". secs = demo countdown from page load; replace with real times.
@@ -64,9 +64,9 @@ export const SIDE_MENU = {
   main: [['Home', ROUTES.lobby, 12], ['Promotions', ROUTES.stores, 4], ['Favorites', G + '?category=favorites', 23], ['Platforms', ROUTES.platforms, 9]],
   bonuses: ['Bonuses', 1, 19, [['Daily bonus', ROUTES.stores, 4], ['Welcome pack', ROUTES.stores, 19]]],
   tournament: ['Tournament', G, 0],
-  games: [['Stream Games', G, 6], ['Crash Game', G, 5], ['Fishing', ROUTES.fishing, 8], ['Instant Win', G, 15], ['Keno', G, 17], ['Live Casino', G, 7], ['Lottery', G, 18],
-    ['Scratch Cards', G, 13], ['Shooting', G, 22], ['Slots', ROUTES.slots, 3], ['Table Games', ROUTES.table, 14], ['Video Slot', G, 1], ['Bingo', G, 2]],
-  more: [['Providers', ROUTES.platforms, 16], ['Support', '#support', 40], ['Account', ROUTES.redeem, 24], ['How It Works', ROUTES.about, 11], ['Referral', ROUTES.about, 20], ['Blogs', ROUTES.blog, 14]],
+  games: [['Stream Games', G + '?category=stream-games', 6], ['Crash Game', G + '?category=crash', 5], ['Fishing', ROUTES.fishing, 8], ['Instant Win', G + '?category=instant-win', 15], ['Keno', G + '?category=keno', 17], ['Live Casino', G + '?category=live-casino', 7], ['Lottery', G + '?category=lottery', 18],
+    ['Scratch Cards', G + '?category=scratch-cards', 13], ['Shooting', ROUTES.fishing, 22], ['Slots', ROUTES.slots, 3], ['Table Games', ROUTES.table, 14], ['Video Slot', G + '?category=video-slots', 1], ['Bingo', G + '?category=bingo', 2]],
+  more: [['Providers', ROUTES.platforms, 16], ['Support', '#support', 40], ['Account', ROUTES.redeem, 24], ['How It Works', ROUTES.about, 11], ['Referral', ROUTES.referral, 20], ['Blogs', ROUTES.blog, 14]],
   download: ['Download App', '#download', 21],
 }
 

@@ -62,7 +62,7 @@ export default function BottomNav() {
       })}
       {[0, 1, 2, 3, 4, 5].map(n => <i key={n} className={`bn-sp s${n}`} aria-hidden="true" />)}
     </nav>
-    <SideMenu open={menu} onClose={closeMenu} />
+    <SideMenu open={menu} onClose={closeMenu} onSupport={() => setChat(true)} />
     <ChatPanel open={chat} onClose={closeChat} />
     </>
   )

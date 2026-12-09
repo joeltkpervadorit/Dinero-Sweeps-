@@ -46,7 +46,7 @@ export default function CategoryBar({ active, onSelect, onPlatforms, query, onQu
             />
           </label>
         ) : null}
-        {CATEGORIES.map((c) => (
+        {CATEGORIES.filter((c) => !c.hidden).map((c) => (
           <button key={c.id} type="button" aria-pressed={c.id === active} onClick={() => onSelect(c.id)} className={`${tab} ${c.id === active ? on : ''}`}>
             <Ico d={STAR} className="block h-[17px] w-[17px] text-[#ffcf5a]" />{c.title}
           </button>

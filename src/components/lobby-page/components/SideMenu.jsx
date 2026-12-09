@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Sprite from './Sprite'
 import Icon from './Icon'
 import { SIDE_MENU, ROUTES } from '../data/home'
+import { signOut } from '@/components/site/auth/session.js'
 
 // Slide-in menu opened from the bottom bar's "Menu" item. Content/structure comes from data/home.js → SIDE_MENU.
 // props: open, onClose, balances ({gc, sc}), tier / nextTier / xp / nextXp (VIP progress)
@@ -13,7 +14,7 @@ const Chevron = ({ open }) => (
   <svg className={`sm-chev${open ? ' up' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 )
 
-export default function SideMenu({ open, onClose, balances = { gc: 10000, sc: 1 }, tier = 'Iron', nextTier = 'Bronze', xp = 0, nextXp = 50000 }) {
+export default function SideMenu({ open, onClose, onSupport, balances = { gc: 10000, sc: 1 }, tier = 'Iron', nextTier = 'Bronze', xp = 0, nextXp = 50000 }) {
   const [games, setGames] = useState(true)
   const [bonus, setBonus] = useState(false)
   const pct = Math.max(0, Math.min(100, (xp / nextXp) * 100))
@@ -28,7 +29,7 @@ export default function SideMenu({ open, onClose, balances = { gc: 10000, sc: 1 
   }, [open, onClose])
 
   const row = ([label, href, icon, badge]) => (
-    <a key={label} className="sm-r" href={href} onClick={onClose}><span className="sm-ri"><Sprite kind="i" i={icon} /></span><b>{label}</b>{badge && <em>{badge}</em>}</a>
+    <a key={label} className="sm-r" href={href} onClick={href === '#support' ? (e) => { e.preventDefault(); onClose(); onSupport?.() } : onClose}><span className="sm-ri"><Sprite kind="i" i={icon} /></span><b>{label}</b>{badge && <em>{badge}</em>}</a>
   )
   const { main, bonuses, tournament, games: gameList, more, download } = SIDE_MENU
 
@@ -84,6 +85,11 @@ export default function SideMenu({ open, onClose, balances = { gc: 10000, sc: 1 
 
         <nav className="sm-g" aria-label="More">{more.map(row)}</nav>
         <div className="sm-g">{row(download)}</div>
+        <div className="sm-g">
+          <button className="sm-r sm-out" type="button" onClick={() => { signOut(); window.location.assign(ROUTES.landing) }}>
+            <span className="sm-ri"><Icon name="close" /></span><b>Log out</b>
+          </button>
+        </div>
       </aside>
     </div>
   )
