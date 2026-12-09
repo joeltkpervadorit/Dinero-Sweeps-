@@ -58,6 +58,18 @@ export const LEADERS = [['Jac***', '2.35x', '999.43'], ['Dor***', '6.66x', '886.
 // Chat has no route yet — '#chat' is a placeholder until a support/chat widget exists.
 export const BOTTOM_NAV = [['Menu', ROUTES.lobby, 10], ['Platforms', ROUTES.platforms, 13], ['Wallet', ROUTES.stores], ['Games', ROUTES.arcade, 3], ['Chat', '#chat', 'chat']]
 
+// Side menu (opened from the bottom bar "Menu"): rows are [label, href, icon index in icons.webp, optional badge]
+const G = ROUTES.arcade
+export const SIDE_MENU = {
+  main: [['Home', ROUTES.lobby, 12], ['Promotions', ROUTES.stores, 4], ['Favorites', G + '?category=favorites', 23], ['Platforms', ROUTES.platforms, 9]],
+  bonuses: ['Bonuses', 1, 19, [['Daily bonus', ROUTES.stores, 4], ['Welcome pack', ROUTES.stores, 19]]],
+  tournament: ['Tournament', G, 0],
+  games: [['Stream Games', G, 6], ['Crash Game', G, 5], ['Fishing', ROUTES.fishing, 8], ['Instant Win', G, 15], ['Keno', G, 17], ['Live Casino', G, 7], ['Lottery', G, 18],
+    ['Scratch Cards', G, 13], ['Shooting', G, 22], ['Slots', ROUTES.slots, 3], ['Table Games', ROUTES.table, 14], ['Video Slot', G, 1], ['Bingo', G, 2]],
+  more: [['Providers', ROUTES.platforms, 16], ['Support', '#support', 40], ['Account', ROUTES.redeem, 24], ['How It Works', ROUTES.about, 11], ['Referral', ROUTES.about, 20], ['Blogs', ROUTES.blog, 14]],
+  download: ['Download App', '#download', 21],
+}
+
 // Section icon indexes in icons.webp
 export const ICON = { winners: 0, top10: 1, landed: 2, slots: 3, promos: 4, newGames: 5, live: 6, table: 7, fishing: 8, providers: 9 }
 
