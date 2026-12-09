@@ -28,7 +28,7 @@ export const TROPHY = 'M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M
 
 /* Section header + horizontally scrolling track. The arrows scroll the track; cards rise in once the row
    scrolls into view (.ar-rise); `auto` rolls the row on its own (useAutoRoll). */
-export function Row({ id, icon, title, sub, arrows = true, auto = false, className = 'pt-5', trackClass = '', children }) {
+export function Row({ id, icon, title, sub, arrows = true, seeAll = false, auto = false, className = 'pt-5', trackClass = '', children }) {
   const ref = useRef(null);
   const seen = useInView(ref, { threshold: 0.15 });
   useAutoRoll(ref, { enabled: auto });
@@ -41,8 +41,9 @@ export function Row({ id, icon, title, sub, arrows = true, auto = false, classNa
         ) : null}
         <h2 className={`m-0 whitespace-nowrap text-[19px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white ${display}`}>{title}</h2>
         {sub ? <span className="truncate text-xs font-semibold text-[#8a96c0]">{sub}</span> : null}
+        {seeAll ? <a href={ROUTES.signup} className="ml-auto font-['Russo_One',sans-serif] text-xs uppercase tracking-[.1em] text-[#ff3355] no-underline transition hover:text-[#ff6a82]">See all</a> : null}
         {arrows ? (
-          <span className="ml-auto flex gap-1.5">
+          <span className={`flex gap-1.5 ${seeAll ? '' : 'ml-auto'}`}>
             {['M15 5l-7 7 7 7', 'M9 5l7 7-7 7'].map((d, i) => (
               <button key={d} type="button" onClick={() => go(i ? 1 : -1)} aria-label={i ? 'Scroll right' : 'Scroll left'}
                 className="grid h-[34px] w-[34px] cursor-pointer place-items-center rounded-[10px] border-0 bg-white/[.06] p-0 text-white ring-1 ring-inset ring-white/10 transition duration-200 hover:bg-[#fe49f3]/25 active:scale-95">

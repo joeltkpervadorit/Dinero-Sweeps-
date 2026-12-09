@@ -15,6 +15,36 @@ const rand = (n) => Math.floor(Math.random() * n);
 
 const PRIMARY_BTN = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-gradient-to-b from-[#ff85f8] via-[#fe49f3] to-[#b303a9] font-extrabold uppercase leading-none tracking-[.06em] text-white no-underline transition duration-200 hover:-translate-y-0.5 active:scale-95';
 
+/* ---------- Big wins ticker ---------- */
+const WINS = [
+  ['Monse***', 'olympus-strike', '33.46'], ['Phil_***', 'golden-queen', '4.50'], ['Kayl***', 'fish-hunter', '18.20'],
+  ['Dre***', 'sweet-bonanza', '12.75'], ['Lu_***', 'blue-dragon-777', '9.80'], ['Mari***', 'lucky-fortune', '7.35'],
+  ['Tob***', 'pirate-treasure', '6.10'], ['Ana***', 'roulette-royale', '5.25'],
+];
+
+function BigWins() {
+  return (
+    <section aria-label="Recent big wins" className="pt-4">
+      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_16px,#000_calc(100%-16px),transparent)] motion-reduce:overflow-x-auto md:[mask-image:linear-gradient(90deg,transparent,#000_24px,#000_calc(100%-24px),transparent)]">
+        <ul className="ar-ticker m-0 ml-4 list-none p-0 md:ml-6">
+          {[...WINS, ...WINS].map(([who, id, amt], i) => (
+            <li key={i} aria-hidden={i >= WINS.length || undefined} className="mr-2.5 flex w-[272px] flex-none items-center gap-3 rounded-2xl bg-[#1a1433]/80 py-2.5 pl-3 pr-3.5 ring-1 ring-inset ring-white/10 transition duration-200 hover:ring-[#ff3355]/50 md:w-[300px]">
+              <span className="w-8 flex-none font-['Russo_One',sans-serif] text-[22px] leading-none text-[#ff3355] [text-shadow:0_0_12px_rgba(255,51,85,.45)]">
+                {String((i % WINS.length) + 1).padStart(2, '0')}
+              </span>
+              <img src={art(id)} alt="" width="352" height="294" loading="lazy" className="block h-12 w-12 flex-none rounded-lg object-cover ring-1 ring-white/15" />
+              <span className="flex min-w-0 flex-col gap-1">
+                <b className={`text-[17px] font-extrabold leading-none tracking-[-0.01em] text-[#ffcf5a] ${display}`}>{amt} SC</b>
+                <span className="truncate text-[12.5px] font-semibold leading-[1.2] text-[#a59cc8]">{who} · {G[id].name}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- High scores ---------- */
 const SCORES = [
   ['Alex M.', 'olympus-strike', '48,250'], ['Sofia R.', 'fish-hunter', '41,900'], ['Jay K.', 'sweet-bonanza', '37,615'],
@@ -43,10 +73,12 @@ function HighScores() {
 }
 
 /* ---------- Top 5 slider (story-style loader) ---------- */
-const TOP5 = ['olympus-strike', 'fish-hunter', 'sweet-bonanza', 'golden-queen', 'dragon-tiger'];
-const FILL = 'absolute inset-0 block origin-left rounded bg-gradient-to-r from-[#fe49f3] to-[#ffcf5a] shadow-[0_0_10px_rgba(254,73,243,.6)]';
+const TOP5 = ['golden-queen', 'olympus-strike', 'fish-hunter', 'sweet-bonanza', 'blue-dragon-777'];
 const stagger = (n) => ({ animationDelay: `${n * 80}ms` });
+const arcadeFont = "font-['Russo_One',sans-serif]";
 
+/* Arcade-cabinet slide: blurred art backdrop + scanlines, cover on the left, rank and title on the right.
+   The red bar along the bottom is the story timer (useStoryProgress); the pills pick a slide. */
 function Top5() {
   const t = useStoryProgress(TOP5.length);
   const i = t.index;
@@ -54,49 +86,54 @@ function Top5() {
   return (
     <section className="pt-5">
       <header className="flex min-h-9 items-center gap-2.5 px-4 md:px-6">
-        <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[11px] bg-gradient-to-br from-[#ffcf5a]/25 to-[#ffcf5a]/5 text-[#ffcf5a] ring-1 ring-inset ring-[#ffcf5a]/40"><Ico d={CROWN} /></span>
-        <h2 className={`m-0 whitespace-nowrap text-[19px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white ${display}`}>Top 5 arcade</h2>
-        <span className="truncate text-xs font-semibold text-[#8a96c0]">Genie&rsquo;s picks</span>
+        <Ico d={CROWN} fill className="block h-6 w-6 flex-none text-[#ffcf5a] drop-shadow-[0_0_8px_rgba(255,207,90,.5)]" />
+        <h2 className={`m-0 whitespace-nowrap text-[19px] font-normal uppercase leading-[1.1] tracking-[.02em] text-white ${arcadeFont}`}>Top 5 arcade</h2>
+        <span className="truncate text-[13px] font-semibold text-[#a59cc8]">this week</span>
       </header>
-      <div {...t.bind} className="mx-4 mt-2.5 flex flex-col rounded-[20px] bg-gradient-to-b from-white/[.06] to-white/[.02] p-2 pb-2.5 ring-1 ring-inset ring-[#ffcf5a]/30 md:mx-auto md:max-w-[560px] lg:max-w-[640px]">
-        <div role="tablist" aria-label="Choose a top 5 game" className="mx-0.5 mb-[9px] mt-0.5 grid grid-cols-5 gap-1.5">
+      <div {...t.bind} className="mx-4 mt-3 rounded-[24px] bg-[#1c1438] p-3 pb-3.5 shadow-[0_18px_40px_rgba(0,0,0,.35)] ring-1 ring-inset ring-[#6b4fd8]/40 md:mx-auto md:max-w-[620px] lg:max-w-[700px]">
+        <article key={i} className="relative isolate flex min-h-[220px] animate-slide-swap items-center gap-4 overflow-hidden rounded-[20px] bg-[#120a26] px-4 py-6 motion-reduce:animate-none md:min-h-[260px] md:gap-6 md:px-6">
+          {/* blurred art backdrop, darkened, with CRT scanlines */}
+          <img src={g.image} alt="" aria-hidden="true" className="absolute inset-0 -z-[2] block h-full w-full scale-110 object-cover opacity-50 blur-xl" />
+          <span aria-hidden="true" className="absolute inset-0 -z-[1] bg-[linear-gradient(90deg,rgba(18,10,38,.55),rgba(18,10,38,.85)),repeating-linear-gradient(0deg,rgba(0,0,0,.35)_0_1px,transparent_1px_3px)]" />
+
+          <a href={ROUTES.signup} tabIndex={-1} aria-hidden="true" className="block w-[38%] max-w-[190px] flex-none overflow-hidden rounded-md shadow-[0_0_22px_rgba(255,51,85,.55)] ring-2 ring-[#ff3355] transition duration-300 hover:scale-[1.03]">
+            <img src={g.image} alt="" width="352" height="294" className="block aspect-[3/4] h-auto w-full animate-ken-burns object-cover motion-reduce:animate-none" />
+          </a>
+
+          <div className="flex min-w-0 flex-col items-start gap-1.5 md:gap-2">
+            <span className={`animate-slide-x text-[42px] leading-none text-[#123a4a] [-webkit-text-stroke:1.5px_#5fe3ff] [text-shadow:0_0_14px_rgba(95,227,255,.45)] motion-reduce:animate-none md:text-[56px] ${arcadeFont}`} style={stagger(0)}>#{i + 1}</span>
+            <span className="animate-slide-x text-[10.5px] font-extrabold uppercase leading-[1.2] tracking-[.14em] text-[#5fe3ff] motion-reduce:animate-none md:text-xs" style={stagger(1)}>Top 5 arcade · this week</span>
+            <h3 className={`m-0 animate-slide-x text-balance text-[22px] font-normal uppercase leading-[1.15] tracking-[.03em] text-white motion-reduce:animate-none md:text-[28px] ${arcadeFont}`} style={stagger(2)}>{g.name}</h3>
+            <span className="animate-slide-x text-[13px] font-semibold text-[#a59cc8] motion-reduce:animate-none" style={stagger(3)}>{meta(g)}</span>
+            <a href={ROUTES.signup} className={`mt-1.5 inline-flex min-h-9 animate-slide-x items-center rounded-md bg-gradient-to-b from-[#ff4d6a] to-[#d4113a] px-4 text-[13px] uppercase leading-none tracking-[.08em] text-white no-underline shadow-[0_6px_18px_rgba(255,51,85,.4)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(255,51,85,.55)] active:scale-95 motion-reduce:animate-none ${arcadeFont}`} style={stagger(4)}>
+              Play now
+            </a>
+          </div>
+
+          {/* story timer */}
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10">
+            <span
+              key={t.runKey}
+              onAnimationEnd={t.next}
+              style={{ animationPlayState: t.paused ? 'paused' : 'running' }}
+              className="absolute inset-0 block origin-left animate-t5fill bg-[#ff3355] shadow-[0_0_10px_rgba(255,51,85,.7)] motion-reduce:animate-none"
+            />
+          </span>
+        </article>
+
+        <div role="tablist" aria-label="Choose a top 5 game" className="mt-3 flex justify-center gap-2">
           {TOP5.map((id, n) => (
-            <button key={id} type="button" role="tab" aria-selected={n === i} onClick={() => t.goTo(n)}
-              className={`flex cursor-pointer flex-col items-center gap-[5px] border-0 bg-transparent p-0 text-[10.5px] font-extrabold leading-none tracking-[.08em] transition-colors duration-200 hover:text-white ${n === i ? 'text-[#ffcf5a]' : 'text-white/45'}`}>
+            <button key={id} type="button" role="tab" aria-selected={n === i} aria-label={G[id].name} onClick={() => t.goTo(n)}
+              className={`min-h-8 w-[46px] cursor-pointer rounded-full border-0 p-0 text-[13px] leading-none ring-1 ring-inset transition duration-200 md:w-[54px] ${arcadeFont} ${n === i ? 'bg-[#5fe3ff]/10 text-[#5fe3ff] shadow-[0_0_12px_rgba(95,227,255,.35)] ring-[#5fe3ff]' : 'bg-white/[.04] text-white/50 ring-white/15 hover:text-white hover:ring-white/35'}`}>
               {`0${n + 1}`}
-              <span className="relative block h-1 self-stretch overflow-hidden rounded bg-white/[.14]">
-                {n === i ? (
-                  <span
-                    key={t.runKey}
-                    onAnimationEnd={t.next}
-                    style={{ animationPlayState: t.paused ? 'paused' : 'running' }}
-                    className={`${FILL} animate-t5fill motion-reduce:animate-none`}
-                  />
-                ) : (
-                  <span className={`${FILL} ${n < i ? '' : 'scale-x-0'}`} />
-                )}
-              </span>
             </button>
           ))}
         </div>
-        <article key={i} className="relative grid animate-slide-swap grid-cols-[46%_1fr] overflow-hidden rounded-[14px] bg-[radial-gradient(100%_90%_at_0_0,rgba(254,73,243,.3),transparent_60%),linear-gradient(160deg,#3a1468,#170a30)] motion-reduce:animate-none">
-          <a href={ROUTES.signup} tabIndex={-1} aria-hidden="true" className="group relative block aspect-[352/294] overflow-hidden">
-            <img src={g.image} alt="" width="352" height="294" className="block h-full w-full animate-ken-burns object-cover motion-reduce:animate-none" />
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent from-60% to-[#170a30]/70" />
-          </a>
-          <span className="absolute left-2 top-1.5 z-[2] grid h-[26px] min-w-[34px] place-items-center rounded-[9px] bg-gradient-to-b from-[#ffe29a] to-[#ffcf5a] px-2 text-[15px] font-extrabold leading-none text-[#2a1500] shadow-[0_3px_10px_rgba(0,0,0,.4),0_0_14px_rgba(255,207,90,.4)] md:h-[30px] md:min-w-[40px] md:text-[17px]">#{i + 1}</span>
-          <div className="flex min-w-0 flex-col justify-center gap-1.5 py-2.5 pl-1 pr-3 md:gap-2 md:py-3 md:pl-1.5 md:pr-5">
-            <span className="animate-slide-x text-[9.5px] font-extrabold uppercase leading-[1.2] tracking-[.14em] text-[#ff85f8] motion-reduce:animate-none md:text-[10.5px]" style={stagger(1)}>Genie&rsquo;s top 5 · {meta(g)}</span>
-            <h3 className={`m-0 animate-slide-x text-balance text-xl font-extrabold leading-[1.05] tracking-[-0.02em] text-white motion-reduce:animate-none md:text-2xl lg:text-[28px] ${display}`} style={stagger(2)}>{g.name}</h3>
-            <a href={ROUTES.signup} className={`${PRIMARY_BTN} mt-1 min-h-9 animate-slide-x self-start px-4 text-xs shadow-[0_8px_20px_rgba(254,73,243,.4)] hover:shadow-[0_12px_28px_rgba(254,73,243,.55)] motion-reduce:animate-none`} style={stagger(3)}>
-              <svg viewBox="0 0 24 24" className="block h-3 w-3" fill="currentColor" aria-hidden="true"><path d="M8 5.5l10.5 6.5L8 18.5z" /></svg>Play now
-            </a>
-          </div>
-        </article>
       </div>
     </section>
   );
 }
+
 
 /* ---------- Game platforms ---------- */
 const PLATFORMS = [
@@ -150,8 +187,22 @@ function GameRows() {
       <Row icon={<Ico d={STAR} />} title="Arcade showcase" auto>
         {cards(['roulette-royale', 'dice-deluxe', 'sweet-bonanza', 'wild-west-slots', 'olympus-strike', 'fish-hunter', 'golden-queen', 'dragon-tiger'])}
       </Row>
-      <Row icon={<Ico d={CROWN} />} title="Top arcade" sub="Genie&rsquo;s ranking">
-        {cards(['olympus-strike', 'fish-hunter', 'sweet-bonanza', 'dragon-tiger'], (id) => ({ rank: String(['olympus-strike', 'fish-hunter', 'sweet-bonanza', 'dragon-tiger'].indexOf(id) + 1) }))}
+    </>
+  );
+}
+
+/* ---------- Shelves under the Top 5 (stream, frozen, top arcade) ---------- */
+function ShelfRows() {
+  return (
+    <>
+      <Row seeAll icon={<Ico d={STAR} />} title="Stream games">
+        {cards(['fish-hunter', 'olympus-strike', 'dragon-tiger', 'dice-deluxe', 'roulette-royale'])}
+      </Row>
+      <Row seeAll icon={<Ico d={SPARKLE} />} title="Frozen picks">
+        {cards(['blue-dragon-777', 'olympus-strike', 'fish-hunter', 'lucky-fortune', 'sweet-bonanza'])}
+      </Row>
+      <Row seeAll icon={<Ico d={CROWN} />} title="Top arcade">
+        {cards(['golden-queen', 'fish-hunter', 'sweet-bonanza', 'pirate-treasure', 'cash-machine-slot'])}
       </Row>
     </>
   );
@@ -308,8 +359,10 @@ function FeelingLucky() {
 export default function ArcadeLobby() {
   return (
     <div className="min-w-0 pb-6 font-['Figtree',sans-serif] text-[#d8dffb] [&_*]:box-border">
-      <HighScores />
+      <BigWins />
       <Top5 />
+      <ShelfRows />
+      <HighScores />
       <PlatformRow />
       <GameRows />
       <HotMachines />
@@ -326,6 +379,12 @@ export default function ArcadeLobby() {
       </Row>
       <Row icon={<Ico d={SPARKLE} />} title="Fresh releases" sub="Added this week" className="pt-6">
         {cards(['pirate-treasure', 'dice-deluxe', 'lucky-fortune', 'cash-machine-slot', 'blue-dragon-777'], () => ({ badge: <>{sparkleIco}New</>, badgeClass: 'bg-gradient-to-b from-[#00ff88] to-[#00e87a] !text-[#04281f]' }))}
+      </Row>
+      <Row seeAll icon={<Ico d={FLAME} />} title="Sport blitz" className="pt-6">
+        {cards(['olympus-strike', 'dice-deluxe', 'wild-west-slots', 'dragon-tiger', 'lucky-fortune'])}
+      </Row>
+      <Row seeAll icon={<Ico d={CROWN} />} title="Table games" className="pt-6">
+        {cards(['roulette-royale', 'dragon-tiger', 'dice-deluxe', 'cash-machine-slot', 'pirate-treasure'])}
       </Row>
     </div>
   );

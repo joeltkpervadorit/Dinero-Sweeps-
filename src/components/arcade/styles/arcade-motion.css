@@ -27,3 +27,27 @@
   .ar-rise > * { opacity: 1 !important; animation: none !important; }
   .ar-grid > * { animation: none !important; }
 }
+
+/* Arcade hero: game cards orbit the genie on a tilted 3D ring. Each card counter-spins (.ah-face)
+   so it always faces the viewer; cards behind the genie are hidden by depth, not z-index. */
+.ah-stage { --r: 118px; --cw: 74px; --cy: 63%; perspective: 900px; }
+@media (min-width: 768px) { .ah-stage { --r: 230px; --cw: 128px; --cy: 66%; perspective: 1300px; } }
+@media (min-width: 1024px) { .ah-stage { --r: 280px; --cw: 146px; } }
+.ah-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ah-ring { position: absolute; left: 50%; top: var(--cy); transform-style: preserve-3d; animation: ahOrbit 32s linear infinite; }
+.ah-card { position: absolute; left: 0; top: 0; width: var(--cw); transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateY(var(--a)) translateZ(var(--r)) rotateY(calc(-1 * var(--a))); }
+.ah-face { display: block; animation: ahCounter 32s linear infinite; }
+.ah-stage:hover .ah-ring, .ah-stage:hover .ah-face { animation-play-state: paused; }
+@keyframes ahOrbit { from { transform: rotateX(-14deg) rotateY(0); } to { transform: rotateX(-14deg) rotateY(360deg); } }
+@keyframes ahCounter { from { transform: rotateY(0); } to { transform: rotateY(-360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ah-ring { animation: none; transform: rotateX(-14deg); }
+  .ah-face { animation: none; }
+}
+
+/* Big wins ticker: the list is rendered twice, so sliding it -50% loops seamlessly. */
+.ar-ticker { display: flex; width: max-content; animation: arTicker 40s linear infinite; }
+.ar-ticker:hover { animation-play-state: paused; }
+@keyframes arTicker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ar-ticker { animation: none; } }
