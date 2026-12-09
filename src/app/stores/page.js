@@ -1,12 +1,12 @@
-import StoresShell from '@/components/stores-page/StoresShell.jsx';
+import StorePage from '@/components/stores-page/StorePage.jsx';
 
 export const metadata = {
   title: 'Store | Dinero Sweeps',
-  description: 'More Coins. More Rewards. More Excitement. Compare Gold Coin and Sweepstakes Coin packages and claim a welcome offer.',
+  description: 'Limited time offers: buy Gold Coin bundles with free Sweeps Coins.',
   openGraph: { title: 'Store | Dinero Sweeps' },
   twitter: { title: 'Store | Dinero Sweeps' },
 };
 
 export default function StoresPage() {
-  return <StoresShell />;
+  return <StorePage />;
 }
