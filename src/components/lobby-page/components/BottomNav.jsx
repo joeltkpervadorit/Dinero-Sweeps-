@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Sprite from './Sprite'
 import SideMenu from './SideMenu'
+import ChatPanel from './ChatPanel'
 import { BOTTOM_NAV } from '../data/home'
 
 // CSS bottom bar. Side items use full-colour lobby icons (sprite) — the chat bubble is drawn inline.
@@ -28,6 +29,8 @@ export default function BottomNav() {
   const [pop, setPop] = useState(0)
   const [menu, setMenu] = useState(false)
   const closeMenu = useCallback(() => setMenu(false), [])
+  const [chat, setChat] = useState(false)
+  const closeChat = useCallback(() => setChat(false), [])
   const active = picked ?? (routeIdx < 0 ? 0 : routeIdx)
 
   return (
@@ -42,7 +45,7 @@ export default function BottomNav() {
             className={`bn-i${i === 2 ? ' bn-c' : ''}${on ? ' on' : ''}`}
             aria-current={on ? 'page' : undefined}
             onPointerDown={() => { setPicked(i); setPop(p => p + 1) }}
-            onClick={i === 0 ? (e) => { e.preventDefault(); setMenu(true) } : undefined}
+            onClick={i === 0 ? (e) => { e.preventDefault(); setMenu(true) } : icon === 'chat' ? (e) => { e.preventDefault(); setChat(true) } : undefined}
           >
             <span className="bn-ic" key={on ? `on${pop}` : 'off'}>
               {i === 2 ? (
@@ -60,6 +63,7 @@ export default function BottomNav() {
       {[0, 1, 2, 3, 4, 5].map(n => <i key={n} className={`bn-sp s${n}`} aria-hidden="true" />)}
     </nav>
     <SideMenu open={menu} onClose={closeMenu} />
+    <ChatPanel open={chat} onClose={closeChat} />
     </>
   )
 }
