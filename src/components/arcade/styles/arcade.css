@@ -38,7 +38,7 @@
 .ar-h1 em{display:inline-block;padding-right:.08em;font-family:var(--fs);font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.01em;color:transparent;
   background:linear-gradient(180deg,#fff1c2 0,#ffd66b 38%,#f5a623 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 18px rgba(255,170,40,.35))}
 .ar-hero-s{max-width:30em;font-size:clamp(14.5px,3.9cqw,17px);line-height:1.5;color:#ece4fc;text-wrap:pretty}
-.ar-rw{display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 8px;border-radius:999px;
+.ar-rw{display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:2px;padding:7px 24px 7px 9px;border-radius:999px;white-space:nowrap;
   background:linear-gradient(180deg,rgba(60,24,110,.6),rgba(24,10,52,.5));box-shadow:inset 0 0 0 1.5px rgba(255,207,90,.7),inset 0 1px 0 rgba(255,255,255,.12),0 0 24px rgba(255,180,60,.16)}
 .ar-rw img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 .ar-rw span{display:flex;flex-direction:column;gap:3px}
