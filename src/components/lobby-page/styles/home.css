@@ -692,6 +692,8 @@
 .hmp .sm-r b{font:800 14px/1 var(--fb);color:inherit}
 .hmp .sm-r em{font:800 12px/1 var(--fb);font-style:normal;color:#7be35a}
 .hmp .sm-ri .ph{display:block;width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(10,0,30,.6))}
+.hmp .sm-t{border:0;background:none;font:inherit;color:#fff;cursor:pointer;-webkit-appearance:none;appearance:none}
+.hmp .sm-t[aria-expanded="true"]{background:rgba(255,255,255,.06)}
 .hmp .sm-t .sm-chev{margin-left:auto}
 .hmp .sm-t b+em+.sm-chev{margin-left:auto}.hmp .sm-t b+em{margin-left:2px}
 .hmp .sm-chev{width:16px;height:16px;transition:transform .25s}
