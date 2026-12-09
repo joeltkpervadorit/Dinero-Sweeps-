@@ -27,8 +27,9 @@ function Coin({ type }) {
   return <img className="rf-coin" src={`/assets/store/coin-${type}.webp`} alt="" width={28} height={28} />;
 }
 
-/* /referral — Refer a Friend: invite link (copy / share), how the reward works and the player's referral stats. UI only. */
-export default function ReferralPage() {
+/* Refer a Friend content: invite link (copy / share), how the reward works and the player's referral stats. UI only.
+   Used by /referral and by the Referral tab of /account. */
+export function ReferralContent() {
   const [link, setLink] = useState(`https://dinerosweeps.com/register?ref=${REF_CODE}`);
   const [copied, setCopied] = useState(false);
   const timer = useRef(0);
@@ -60,13 +61,7 @@ export default function ReferralPage() {
   };
 
   return (
-    <PageShell current="/referral" className="rf">
-      <div className="ar-wrap rf-wrap">
-        <header className="rf-head">
-          <span className="rf-eyebrow">Referral program</span>
-          <h1 className="rf-h">Refer a Friend</h1>
-        </header>
-
+    <div className="rf">
         {/* Hero: art + offer + invite link */}
         <section className="rf-hero" aria-labelledby="rf-offer">
           <div className="rf-art">
@@ -157,6 +152,20 @@ export default function ReferralPage() {
             </div>
           )}
         </section>
+    </div>
+  );
+}
+
+/* /referral — standalone Refer a Friend page. */
+export default function ReferralPage() {
+  return (
+    <PageShell current="/referral">
+      <div className="ar-wrap rf-wrap">
+        <header className="rf-head">
+          <span className="rf-eyebrow">Referral program</span>
+          <h1 className="rf-h">Refer a Friend</h1>
+        </header>
+        <ReferralContent />
       </div>
     </PageShell>
   );

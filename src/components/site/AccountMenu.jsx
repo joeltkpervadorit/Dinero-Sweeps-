@@ -5,12 +5,11 @@ import { signOut } from '@/components/site/auth/session.js';
 import '@/components/site/account-menu.css';
 
 // Account dropdown opened from the avatar (lobby navbar + site header). Rows: [label, href, icon].
-// My Account / Transactions have no page of their own yet, so they use the closest existing screen.
 export const ACCOUNT_MENU = [
-  ['My Account', '/redeem', 'user'],
-  ['VIP Tiers', '/about-us', 'vip'],
+  ['My Account', '/account', 'user'],
+  ['VIP Tiers', '/vip', 'vip'],
   ['Refer a Friend', '/referral', 'gift'],
-  ['Transactions', '/stores', 'card'],
+  ['Transactions', '/account?tab=transactions', 'card'],
 ];
 
 const P = {

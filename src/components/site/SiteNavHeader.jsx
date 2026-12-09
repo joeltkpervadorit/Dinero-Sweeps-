@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import ArcadeIcon from '@/components/arcade/components/ArcadeIcon.jsx';
 import AccountMenu from '@/components/site/AccountMenu.jsx';
+import NotificationsMenu from '@/components/site/NotificationsMenu.jsx';
 import '@/components/site/site-nav-header.css';
 
 const NAV = [
@@ -36,6 +37,7 @@ export default function SiteNavHeader({ current }) {
           <span className="sn-c sc" aria-hidden="true">S</span><b className="sc">{short(BALANCES.sc)}</b>
           <span className="sn-plus" aria-hidden="true">+</span>
         </Link>
+        <NotificationsMenu />
         <AccountMenu className="sn-acc"><span className="sn-av"><ArcadeIcon name="user" /></span></AccountMenu>
       </div>
     </header>

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Sprite from './Sprite'
 import Icon from './Icon'
 import AccountMenu from '@/components/site/AccountMenu.jsx'
+import NotificationsMenu from '@/components/site/NotificationsMenu.jsx'
 import { NAV_LINKS, ROUTES } from '../data/home'
 
 const full = (n, sc) => n.toLocaleString('en-US', { maximumFractionDigits: sc ? 2 : 0 })
@@ -13,10 +14,10 @@ const short = (n, sc) => (n >= 10000 ? new Intl.NumberFormat('en-US', { notation
 const COINS = [['gc', 'G', 'Gold Coins'], ['sc', 'S', 'Sweeps Coins']]
 
 // props: balances ({gc, sc} numbers), avatar (icon index in icons.webp — replace with <img src={user.avatarUrl}>),
-// tier/xp/nextXp (VIP progress), active (link label), unread (bell dot)
+// tier/xp/nextXp (VIP progress), active (link label). The bell opens NotificationsMenu (dummy data).
 export default function Navbar({
-  balances = { gc: 10000, sc: 5 }, avatar = 24, tier = 'Iron', xp = 0, nextXp = 500, active = 'Lobby', unread = false,
-  onBuy, onSearch, onBell, onMode,
+  balances = { gc: 10000, sc: 5 }, avatar = 24, tier = 'Iron', xp = 0, nextXp = 500, active = 'Lobby',
+  onBuy, onSearch, onMode,
 }) {
   const [mode, setMode] = useState('sc')
   const isSc = mode === 'sc'
@@ -52,7 +53,7 @@ export default function Navbar({
         </div>
         <div className="hn-end">
           <button className="hn-ib hn-se" type="button" aria-label="Search" onClick={onSearch}><Icon name="search" /></button>
-          <button className="hn-ib hn-bell" type="button" aria-label={unread ? 'Notifications, new' : 'Notifications'} onClick={onBell}><Icon name="bell" />{unread && <span className="hn-dot" />}</button>
+          <NotificationsMenu buttonClass="hn-ib hn-bell"><Icon name="bell" /></NotificationsMenu>
           <AccountMenu><span className="hn-av"><Sprite kind="i" i={avatar} /></span></AccountMenu>
         </div>
       </div>

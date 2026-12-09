@@ -10,11 +10,14 @@ import { signOut } from '@/components/site/auth/session.js'
 // props: open, onClose, balances ({gc, sc}), tier / nextTier / xp / nextXp (VIP progress)
 const short = (n) => (n >= 10000 ? new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n) : n.toLocaleString('en-US'))
 
+// Rows whose href is a placeholder open a panel instead of navigating.
+const ACTIONS = { '#support': 'support', '#download': 'download' }
+
 const Chevron = ({ open }) => (
   <svg className={`sm-chev${open ? ' up' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 )
 
-export default function SideMenu({ open, onClose, onSupport, balances = { gc: 10000, sc: 1 }, tier = 'Iron', nextTier = 'Bronze', xp = 0, nextXp = 50000 }) {
+export default function SideMenu({ open, onClose, onSupport, onDownload, balances = { gc: 10000, sc: 1 }, tier = 'Iron', nextTier = 'Bronze', xp = 0, nextXp = 50000 }) {
   const [games, setGames] = useState(true)
   const [bonus, setBonus] = useState(false)
   const pct = Math.max(0, Math.min(100, (xp / nextXp) * 100))
@@ -29,7 +32,7 @@ export default function SideMenu({ open, onClose, onSupport, balances = { gc: 10
   }, [open, onClose])
 
   const row = ([label, href, icon, badge]) => (
-    <a key={label} className="sm-r" href={href} onClick={href === '#support' ? (e) => { e.preventDefault(); onClose(); onSupport?.() } : onClose}><span className="sm-ri"><Sprite kind="i" i={icon} /></span><b>{label}</b>{badge && <em>{badge}</em>}</a>
+    <a key={label} className="sm-r" href={href} onClick={ACTIONS[href] ? (e) => { e.preventDefault(); onClose(); ({ support: onSupport, download: onDownload })[ACTIONS[href]]?.() } : onClose}><span className="sm-ri"><Sprite kind="i" i={icon} /></span><b>{label}</b>{badge && <em>{badge}</em>}</a>
   )
   const { main, bonuses, tournament, games: gameList, more, download } = SIDE_MENU
 
@@ -56,11 +59,11 @@ export default function SideMenu({ open, onClose, onSupport, balances = { gc: 10
 
         <section className="sm-vip">
           <span className="sm-vb"><Sprite kind="i" i={21} /></span>
-          <div className="sm-vt">
+          <a className="sm-vt" href={ROUTES.vip} onClick={onClose}>
             <p><b>VIP Level</b><em>{tier}</em></p>
             <i role="progressbar" aria-label={`${tier} progress`} aria-valuemin="0" aria-valuemax={nextXp} aria-valuenow={xp}><u style={{ width: `${pct}%` }} /></i>
             <p className="sm-vn"><span>Next Level</span><span><em>{nextTier}</em> {short(nextXp)}</span></p>
-          </div>
+          </a>
         </section>
 
         <p className="sm-tp">See our <a href="#reviews"><b>334 reviews</b></a> on <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00b67a" d="M12 1.5l3 7.6 8.2.6-6.3 5.3 2 8-6.9-4.4-6.9 4.4 2-8L.8 9.7l8.2-.6z" /></svg>Trustpilot</span></p>

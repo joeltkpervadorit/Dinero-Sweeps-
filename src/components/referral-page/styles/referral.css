@@ -1,9 +1,9 @@
 /* /referral — Refer a Friend */
-.rf .rf-wrap{max-width:760px;margin:0 auto;padding:24px 14px 40px;color:#fff}
+.rf-wrap{max-width:760px;margin:0 auto;padding:24px 14px 40px;color:#fff}
 
-.rf .rf-head{text-align:center;margin-bottom:18px}
-.rf .rf-eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffd66b;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35)}
-.rf .rf-h{margin:10px 0 0;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.1}
+.rf-head{text-align:center;margin-bottom:18px}
+.rf-eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffd66b;background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.35)}
+.rf-h{margin:10px 0 0;font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.1}
 
 /* Hero */
 .rf .rf-hero{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#2b1a6b,#1a1046 70%);border:1px solid rgba(170,140,255,.25);box-shadow:0 18px 50px rgba(0,0,0,.45)}

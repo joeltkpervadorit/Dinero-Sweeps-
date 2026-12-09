@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import Sprite from './Sprite'
 import SideMenu from './SideMenu'
 import ChatPanel from './ChatPanel'
+import DownloadAppModal from '@/components/site/DownloadAppModal.jsx'
 import { BOTTOM_NAV } from '../data/home'
 
 // CSS bottom bar. Side items use full-colour lobby icons (sprite) — the chat bubble is drawn inline.
@@ -31,6 +32,8 @@ export default function BottomNav() {
   const closeMenu = useCallback(() => setMenu(false), [])
   const [chat, setChat] = useState(false)
   const closeChat = useCallback(() => setChat(false), [])
+  const [dl, setDl] = useState(false)
+  const closeDl = useCallback(() => setDl(false), [])
   const active = picked ?? (routeIdx < 0 ? 0 : routeIdx)
 
   return (
@@ -62,7 +65,8 @@ export default function BottomNav() {
       })}
       {[0, 1, 2, 3, 4, 5].map(n => <i key={n} className={`bn-sp s${n}`} aria-hidden="true" />)}
     </nav>
-    <SideMenu open={menu} onClose={closeMenu} onSupport={() => setChat(true)} />
+    <SideMenu open={menu} onClose={closeMenu} onSupport={() => setChat(true)} onDownload={() => setDl(true)} />
+    <DownloadAppModal open={dl} onClose={closeDl} />
     <ChatPanel open={chat} onClose={closeChat} />
     </>
   )

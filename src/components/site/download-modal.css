@@ -1,0 +1,22 @@
+.dl{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}
+.dl-bd{position:absolute;inset:0;background:rgba(5,2,18,.72);backdrop-filter:blur(4px)}
+.dl-box{position:relative;width:100%;max-width:400px;padding:26px 22px 22px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(180deg,#2b1a6b,#170c3c);border:1px solid rgba(170,140,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.6);animation:dl-in .2s ease-out}
+.dl-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.dl-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.dl .dl-art{display:block;margin:0 auto;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(255,180,60,.35))}
+.dl .dl-tag{display:table;margin:6px auto 0;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1a1238;background:linear-gradient(90deg,#ffe36b,#f9a928)}
+.dl-box h2{margin:10px 0 6px;font-size:22px;font-weight:800}
+.dl-box>p{margin:0 0 14px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75)}
+.dl .dl-steps{list-style:none;margin:0 0 14px;padding:12px 14px;border-radius:14px;text-align:left;font-size:13px;line-height:1.5;color:rgba(255,255,255,.8);background:rgba(8,5,26,.5)}
+.dl .dl-steps li+li{margin-top:6px}
+.dl-steps em{font-style:normal;font-weight:700;color:#ffcf5a}
+.dl-stores{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.dl-stores span{padding:9px 14px;border-radius:10px;font-size:12px;font-weight:700;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.15)}
+.dl-form{display:flex;flex-wrap:wrap;gap:8px}
+.dl-form input{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid rgba(170,140,255,.3);border-radius:12px;background:rgba(8,5,26,.7);color:#fff;font:600 14px/1 inherit;font-family:inherit;outline:none}
+.dl-form input:focus{border-color:#b98bff}
+.dl-form button{min-height:44px;padding:0 18px;border:0;border-radius:12px;font:800 14px/1 inherit;font-family:inherit;color:#1a1238;cursor:pointer;background:linear-gradient(180deg,#fff08a,#f9c928 60%,#e8a512)}
+.dl-form small{width:100%;text-align:left;font-size:12px;color:#ff8fa3}
+.dl-ok{margin:0;padding:12px;border-radius:12px;font-size:13px;font-weight:700;color:#6fdc8a;background:rgba(34,165,82,.12)}
+@keyframes dl-in{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){.dl-box{animation:none}}
