@@ -38,10 +38,19 @@ const I = {
   next: 'M9 6l6 6-6 6',
   send: 'M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',
+  home: 'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',
+  help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01',
+  chat: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 20l1.1-4.4A8 8 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z',
+  clip: 'M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7',
+  smile: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+  mic: 'M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3',
+  up: 'M12 19V5M5 12l7-7 7 7',
 }
+const TABS = [['home', 'Home', I.home], ['help', 'Help', I.help], ['message', 'Messages', I.chat]]
+const FIRST = Object.keys(TOPICS)[0]
 
-function Faq({ q, a }) {
-  const [open, setOpen] = useState(false)
+function Faq({ q, a, first }) {
+  const [open, setOpen] = useState(!!first)
   return (
     <div className={`cp-faq${open ? ' open' : ''}`}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)}><span>{q}</span><Svg d={I.next} /></button>
@@ -51,7 +60,7 @@ function Faq({ q, a }) {
 }
 
 export default function ChatPanel({ open, onClose, name = 'Player' }) {
-  const [view, setView] = useState('home') // home | message | search | topic | ticket
+  const [view, setView] = useState('home') // home | help | message | ticket
   const [topic, setTopic] = useState('')
   const [query, setQuery] = useState('')
   const [text, setText] = useState('')
@@ -88,7 +97,10 @@ export default function ChatPanel({ open, onClose, name = 'Player' }) {
   }
 
   const results = query.trim() ? ALL.filter(f => (f.q + ' ' + f.a).toLowerCase().includes(query.trim().toLowerCase())) : ALL
-  const title = { message: 'Messages', search: 'Help', topic, ticket: 'Create a ticket' }[view]
+  const title = { help: 'Help', ticket: 'Create a ticket' }[view]
+  const tab = view === 'ticket' ? 'home' : view
+  const cat = topic || FIRST
+  const q = query.trim()
 
   return (
     <div className={`cp${open ? ' open' : ''}`} aria-hidden={!open}>
@@ -100,6 +112,11 @@ export default function ChatPanel({ open, onClose, name = 'Player' }) {
             <div className="cp-brand">
               <img className="cp-logo" src="/lobby/brand/logo-neon.webp" alt="Dinero Sweeps" width="44" height="44" />
               <span><b>Support</b><small><i className="cp-dot" />Online now</small></span>
+            </div>
+          ) : view === 'message' ? (
+            <div className="cp-brand">
+              <img className="cp-logo sm" src="/lobby/brand/logo-neon.webp" alt="" width="34" height="34" />
+              <span><b>Dinero Sweeps</b><small><i className="cp-dot" />Support team</small></span>
             </div>
           ) : <b className="cp-ttl">{title}</b>}
           <button type="button" className="cp-ib cp-x" aria-label="Close support" onClick={onClose}><Svg d={I.close} /></button>
@@ -120,7 +137,7 @@ export default function ChatPanel({ open, onClose, name = 'Player' }) {
                 <span className="cp-ct"><b>Send us a message</b><small>We typically reply in under a minute</small></span>
                 <Svg d={I.next} className="cp-arr" />
               </button>
-              <button type="button" className="cp-card" onClick={() => go('search')}>
+              <button type="button" className="cp-card" onClick={() => go('help')}>
                 <span className="cp-ci"><Svg d={I.search} /></span>
                 <span className="cp-ct"><b>Search for help</b><small>Browse FAQs and guides</small></span>
                 <Svg d={I.next} className="cp-arr" />
@@ -129,7 +146,7 @@ export default function ChatPanel({ open, onClose, name = 'Player' }) {
               <ul className="cp-topics">
                 {Object.keys(TOPICS).map(t => (
                   <li key={t}>
-                    <button type="button" onClick={() => go('topic', t)}>
+                    <button type="button" onClick={() => { setQuery(''); go('help', t) }}>
                       <span className="cp-ti"><Sprite kind="i" i={TOPIC_ICON[t]} /></span>
                       <span className="cp-tl"><b>{t}</b><small>{TOPICS[t].length} articles</small></span>
                       <Svg d={I.next} className="cp-arr" />
@@ -154,25 +171,42 @@ export default function ChatPanel({ open, onClose, name = 'Player' }) {
               <i ref={endRef} />
             </div>
             <form className="cp-send" onSubmit={send}>
-              <input value={text} onChange={e => setText(e.target.value)} placeholder="Write a message…" aria-label="Message" />
-              <button type="submit" className="cp-ib" aria-label="Send" disabled={!text.trim()}><Svg d={I.send} /></button>
+              <div className="cp-box">
+                <input value={text} onChange={e => setText(e.target.value)} placeholder="Message…" aria-label="Message" />
+                <div className="cp-tools">
+                  <button type="button" className="cp-tool" aria-label="Attach file" disabled><Svg d={I.clip} /></button>
+                  <button type="button" className="cp-tool" aria-label="Add emoji" onClick={() => setText(t => t + '🙂')}><Svg d={I.smile} /></button>
+                  <button type="button" className="cp-tool cp-gif" aria-label="Add GIF" disabled>GIF</button>
+                  <button type="button" className="cp-tool" aria-label="Voice message" disabled><Svg d={I.mic} /></button>
+                  <button type="submit" className="cp-go" aria-label="Send" disabled={!text.trim()}><Svg d={I.up} /></button>
+                </div>
+              </div>
             </form>
           </>
         )}
 
-        {view === 'search' && (
+        {view === 'help' && (
           <div className="cp-body cp-pad">
+            <div className="cp-chips" aria-label="Help topics">
+              {Object.keys(TOPICS).map(t => (
+                <button key={t} type="button" aria-pressed={!q && cat === t} className={!q && cat === t ? 'on' : ''} onClick={() => { setQuery(''); setTopic(t) }}>{t}</button>
+              ))}
+            </div>
             <label className="cp-search">
               <Svg d={I.search} />
-              <input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="Search for help" aria-label="Search for help" />
+              <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search all help topics…" aria-label="Search all help topics" />
             </label>
-            {results.length ? results.map(f => <Faq key={f.q} q={f.q} a={f.a} />) : <p className="cp-empty">No results for “{query}”.</p>}
-          </div>
-        )}
-
-        {view === 'topic' && (
-          <div className="cp-body cp-pad">
-            {TOPICS[topic]?.map(([q, a]) => <Faq key={q} q={q} a={a} />)}
+            <p className="cp-sec">{q ? 'Search results' : cat}</p>
+            <div className="cp-faqs">
+              {q
+                ? (results.length ? results.map(f => <Faq key={f.q} q={f.q} a={f.a} />) : <p className="cp-empty">No results for “{query}”.</p>)
+                : TOPICS[cat].map(([fq, fa], i) => <Faq key={cat + fq} q={fq} a={fa} first={i === 0} />)}
+            </div>
+            <div className="cp-need">
+              <b>Still need help?</b>
+              <p>Our support team is available 24/7.<br />Email us at <a href="mailto:support@dinerosweeps.com">support@dinerosweeps.com</a> or open a support ticket.</p>
+              <button type="button" className="cp-ticket" onClick={() => go('ticket')}><Svg d={I.chat} />Open a ticket</button>
+            </div>
           </div>
         )}
 
@@ -193,6 +227,14 @@ export default function ChatPanel({ open, onClose, name = 'Player' }) {
             )}
           </div>
         )}
+
+        <nav className="cp-nav" aria-label="Support sections">
+          {TABS.map(([v, label, d]) => (
+            <button key={v} type="button" className={tab === v ? 'on' : ''} aria-current={tab === v ? 'page' : undefined} onClick={() => go(v, v === 'help' ? topic : '')}>
+              <Svg d={d} /><span>{label}</span>
+            </button>
+          ))}
+        </nav>
       </aside>
     </div>
   )

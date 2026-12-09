@@ -5,13 +5,13 @@ import '@/components/lobby-page/styles/home.css';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import BottomNav from '@/components/lobby-page/components/BottomNav.jsx';
+import { useSession } from '@/components/site/auth/session.js';
 
-/* Bottom bar (Menu · Platforms · Wallet · Games · Chat) shown on every page after the public landing page (/),
-   which is the only logged-out page. Mounted once in the root layout so it survives route changes. There is no
-   auth backend yet: when there is one, gate `show` on the session as well. */
+/* Bottom bar (Menu · Platforms · Wallet · Games · Chat), shown only to logged-in players and never on the public
+   landing page (/). Mounted once in the root layout so it survives route changes. */
 export default function AuthedNav() {
   const path = usePathname() || '/';
-  const show = path !== '/';
+  const show = useSession() === true && path !== '/';
 
   // keep page content clear of the fixed bar
   useEffect(() => {

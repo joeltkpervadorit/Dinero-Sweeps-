@@ -799,3 +799,45 @@
 @keyframes cp-wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
 @keyframes cp-float{50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.hmp .cp-p,.hmp .cp-bd{transition:none}.hmp .cp-dot,.hmp .cp-wave,.hmp .cp-genie{animation:none}}
+
+/* support chat: help tab, composer, bottom tabs */
+.hmp .cp-logo.sm{width:34px;height:34px;border-radius:50%}
+.hmp .cp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.hmp .cp-chips button{padding:8px 14px;border:0;border-radius:999px;font:700 12.5px/1 var(--fb);color:#cdb6ff;cursor:pointer;background:rgba(15,6,38,.6);box-shadow:inset 0 0 0 1px rgba(190,150,255,.22);transition:background .2s,color .2s,box-shadow .2s}
+.hmp .cp-chips button:hover{color:#fff}
+.hmp .cp-chips button.on{color:#fff;background:linear-gradient(180deg,rgba(245,166,35,.28),rgba(91,42,14,.5));box-shadow:inset 0 0 0 1px rgba(246,197,82,.75)}
+.hmp .cp-faqs{border-radius:16px;overflow:hidden;background:rgba(15,6,38,.55);box-shadow:inset 0 0 0 1px rgba(190,150,255,.18)}
+.hmp .cp-faqs .cp-faq{margin:0;border-radius:0;background:none;box-shadow:none}
+.hmp .cp-faqs .cp-faq+.cp-faq{border-top:1px solid rgba(255,255,255,.07)}
+.hmp .cp-faqs .cp-faq.open button{color:#f6c552}
+.hmp .cp-faqs .cp-empty{padding:0 12px}
+.hmp .cp-need{margin-top:16px;padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(123,60,255,.2),rgba(27,15,58,.85));box-shadow:inset 0 0 0 1px rgba(190,150,255,.25)}
+.hmp .cp-need b{font:800 17px/1.2 var(--fb)}
+.hmp .cp-need p{margin:6px 0 0;font-size:13px;line-height:1.5;color:#cdb6ff}
+.hmp .cp-need a{color:#f6c552;font-weight:700;text-decoration:none}
+.hmp .cp-need .cp-ticket{display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.08em;text-transform:uppercase}
+.hmp .cp-need .cp-ticket svg{width:16px;height:16px}
+
+.hmp .cp-send{display:block;padding:10px 12px;border-top:0;background:none}
+.hmp .cp-box{padding:10px 12px 8px;border-radius:16px;background:rgba(15,6,38,.75);box-shadow:inset 0 0 0 1px rgba(190,150,255,.3);transition:box-shadow .2s}
+.hmp .cp-box:focus-within{box-shadow:inset 0 0 0 1px rgba(246,197,82,.7)}
+.hmp .cp-send .cp-box input{width:100%;padding:4px 2px 10px;border-radius:0;background:none;box-shadow:none}
+.hmp .cp-send .cp-box input:focus{box-shadow:none}
+.hmp .cp-tools{display:flex;align-items:center;gap:4px}
+.hmp .cp-tool{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:none;color:#cdb6ff;cursor:pointer;transition:background .2s,color .2s}
+.hmp .cp-tool:hover:not(:disabled){background:rgba(255,255,255,.08);color:#fff}
+.hmp .cp-tool:disabled{opacity:.45;cursor:default}
+.hmp .cp .cp-tool svg{width:18px;height:18px}
+.hmp .cp-gif{font:800 10px/1 var(--fb);letter-spacing:.04em}
+.hmp .cp-go{display:grid;place-items:center;width:34px;height:34px;margin-left:auto;border:0;border-radius:50%;color:#2a1300;cursor:pointer;background:linear-gradient(180deg,#ffe45c,#ffc21a 55%,#f5a623);transition:opacity .2s,transform .15s}
+.hmp .cp-go:disabled{opacity:.35;cursor:default}
+.hmp .cp-go:active:not(:disabled){transform:scale(.92)}
+.hmp .cp .cp-go svg{width:18px;height:18px}
+
+.hmp .cp-nav{display:flex;justify-content:space-around;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(246,197,82,.18);background:rgba(15,6,38,.75)}
+.hmp .cp-nav button{flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:0;border-radius:12px;background:none;color:#cdb6ff;font:700 12px/1 var(--fb);cursor:pointer;transition:background .2s,color .2s}
+.hmp .cp-nav button:hover{color:#fff}
+.hmp .cp-nav button.on{color:#2a1300;background:linear-gradient(180deg,#ffe45c,#ffc21a 55%,#f5a623);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 12px rgba(245,166,35,.3)}
+.hmp .sm-r.sm-out{border:0;background:none;cursor:pointer;color:#ff8fa3}
+.hmp .sm-out .sm-ri{display:grid;place-items:center}
+.hmp .sm-out .sm-ri svg{width:20px;height:20px}

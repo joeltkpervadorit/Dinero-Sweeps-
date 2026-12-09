@@ -2,6 +2,7 @@
 
 import './auth-modal.css';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { signIn } from '@/components/site/auth/session.js';
 import { AFTER_AUTH_HREF, AUTH_ART, AUTH_COPY, AUTH_HASH, LEGAL_LINKS } from '@/components/site/auth/authContent.js';
 
 /* Log in / Register modal, mounted once in the root layout. Any link to `#login` or `#signup` opens it on the
@@ -243,7 +244,7 @@ export default function AuthModal() {
   const done = useCallback(() => window.setTimeout(() => setView('bonus'), 450), []);
 
   const close = useCallback(() => {
-    if (viewRef.current === 'bonus') { window.location.assign(AFTER_AUTH_HREF); return; }
+    if (viewRef.current === 'bonus') { signIn(); window.location.assign(AFTER_AUTH_HREF); return; }
     setView(null);
     if (HASH_VIEW[window.location.hash]) window.history.replaceState(null, '', window.location.pathname + window.location.search);
     opener.current?.focus?.();
