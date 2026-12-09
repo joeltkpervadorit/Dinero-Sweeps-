@@ -1,9 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
 import ArcadeIcon from '@/components/arcade/components/ArcadeIcon.jsx';
-import { signOut } from '@/components/site/auth/session.js';
+import AccountMenu from '@/components/site/AccountMenu.jsx';
 import '@/components/site/site-nav-header.css';
 
 const NAV = [
@@ -23,20 +22,6 @@ const short = (n) => (n >= 10000 ? new Intl.NumberFormat('en-US', { notation: 'c
    page links in the middle (desktop) and the player's area on the right: coin balances, Get Coins and the account
    menu with Log out. `current` is the active path. */
 export default function SiteNavHeader({ current }) {
-  const [menu, setMenu] = useState(false);
-  const box = useRef(null);
-
-  useEffect(() => {
-    if (!menu) return undefined;
-    const away = (e) => { if (!box.current?.contains(e.target)) setMenu(false); };
-    const key = (e) => { if (e.key === 'Escape') setMenu(false); };
-    document.addEventListener('pointerdown', away);
-    document.addEventListener('keydown', key);
-    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
-  }, [menu]);
-
-  const logOut = () => { signOut(); window.location.assign('/'); };
-
   return (
     <header className="hd ar-hd">
       <Link className="logo" href="/lobby" aria-label="Dinero Sweeps lobby"><img src="/assets/logo-neon.png" alt="Dinero Sweeps" width={460} height={316} /></Link>
@@ -51,19 +36,7 @@ export default function SiteNavHeader({ current }) {
           <span className="sn-c sc" aria-hidden="true">S</span><b className="sc">{short(BALANCES.sc)}</b>
           <span className="sn-plus" aria-hidden="true">+</span>
         </Link>
-        <div className="sn-acc" ref={box}>
-          <button type="button" className="sn-av" aria-label="Account" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}>
-            <ArcadeIcon name="user" />
-          </button>
-          {menu ? (
-            <div className="sn-menu" role="menu">
-              <Link role="menuitem" href="/stores" onClick={() => setMenu(false)}>Get Coins</Link>
-              <Link role="menuitem" href="/redeem" onClick={() => setMenu(false)}>Redeem</Link>
-              <Link role="menuitem" href="/referral" onClick={() => setMenu(false)}>Referral</Link>
-              <button role="menuitem" type="button" className="sn-out" onClick={logOut}>Log out</button>
-            </div>
-          ) : null}
-        </div>
+        <AccountMenu className="sn-acc"><span className="sn-av"><ArcadeIcon name="user" /></span></AccountMenu>
       </div>
     </header>
   );

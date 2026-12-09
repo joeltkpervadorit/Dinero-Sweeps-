@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Sprite from './Sprite'
 import Icon from './Icon'
+import AccountMenu from '@/components/site/AccountMenu.jsx'
 import { NAV_LINKS, ROUTES } from '../data/home'
 
 const full = (n, sc) => n.toLocaleString('en-US', { maximumFractionDigits: sc ? 2 : 0 })
@@ -52,7 +53,7 @@ export default function Navbar({
         <div className="hn-end">
           <button className="hn-ib hn-se" type="button" aria-label="Search" onClick={onSearch}><Icon name="search" /></button>
           <button className="hn-ib hn-bell" type="button" aria-label={unread ? 'Notifications, new' : 'Notifications'} onClick={onBell}><Icon name="bell" />{unread && <span className="hn-dot" />}</button>
-          <span className="hn-av"><Sprite kind="i" i={avatar} /></span>
+          <AccountMenu><span className="hn-av"><Sprite kind="i" i={avatar} /></span></AccountMenu>
         </div>
       </div>
     </header>
