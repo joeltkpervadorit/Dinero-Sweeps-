@@ -8,8 +8,8 @@
 export const ROUTES = {
   home: '/',
   arcade: '/arcade',
-  signup: '/lobby', // Sign up / Log in land on the lobby (no auth backend yet)
-  login: '/lobby',
+  signup: '#signup', // Sign up / Log in open the AuthModal (root layout)
+  login: '#login',
   platforms: '/platforms',
 };
 

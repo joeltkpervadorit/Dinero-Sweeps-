@@ -1,6 +1,7 @@
 import './globals.css';
 import MainTabs from '@/components/site/MainTabs.jsx';
 import GemScrollbar from '@/components/site/GemScrollbar.jsx';
+import AuthModal from '@/components/site/auth/AuthModal.jsx';
 
 export const metadata = {
   title: 'Dinero Sweeps | Free-to-Play Social Casino',
@@ -31,13 +32,14 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Figtree:wght@400..800&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Figtree:wght@400..800&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800;900&family=Russo+One&display=swap"
         />
       </head>
       <body>
         <MainTabs />
         {children}
         <GemScrollbar />
+        <AuthModal />
       </body>
     </html>
   );

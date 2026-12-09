@@ -46,7 +46,7 @@ export const LOBBY_HREF = '/lobby';
 
 /* Guest auth links that return the visitor to the page they came from. */
 export const authRoutes = (next) => ({
-  // No auth backend yet: Sign up / Log in go straight to the lobby.
-  signup: LOBBY_HREF,
-  login: LOBBY_HREF,
+  // Open the Log in / Register modal (AuthModal, mounted in the root layout).
+  signup: '#signup',
+  login: '#login',
 });
