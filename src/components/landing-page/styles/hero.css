@@ -71,9 +71,9 @@
 .ds .hm-bar{position:relative;z-index:3;margin:0;padding:10px 8px;border-block:1px solid rgba(254,73,243,.22);background:rgba(27,15,58,.75);color:var(--tx2);font:500 clamp(6.5px,2.2cqw,13px)/1.45 var(--fb);text-align:center;white-space:nowrap}
 
 @container page (min-width:800px){
-/* fits header, art, welcome line and legal bar in one screen */
-.hm{min-height:clamp(500px,calc(100svh - 113px),900px)}
-.hm .hx-c{--art:clamp(330px,calc(100svh - 352px),640px);padding:14px 40px 14px}
+/* fits tab strip, header, art, welcome line and legal bar in one screen */
+.hm{min-height:clamp(500px,calc(100svh - 166px),900px)}
+.hm .hx-c{--art:clamp(330px,calc(100svh - 405px),640px);padding:14px 40px 14px}
 .ds .hm-t{--n:clamp(56px,5.6cqw,84px)}
 .hm-art{margin-inline:0}
 .hm-wing{width:50%}
