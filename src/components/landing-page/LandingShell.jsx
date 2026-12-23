@@ -3,6 +3,7 @@
 import '@/components/landing-page/styles/landing-page.css';
 import '@/components/landing-page/styles/landing-page-mobile.css';
 import '@/components/landing-page/styles/landing-page-extras.css';
+import '@/components/landing-page/styles/hero.css';
 import IconSprite from '@/components/landing-page/components/IconSprite.jsx';
 import SiteHeader from '@/components/landing-page/sections/SiteHeader.jsx';
 import Atmosphere from '@/components/landing-page/sections/Atmosphere.jsx';

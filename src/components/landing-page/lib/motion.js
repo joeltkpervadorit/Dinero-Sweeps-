@@ -83,6 +83,7 @@ export function initMotion() {
       gsap.to('.atm .a2', { xPercent: -45, yPercent: -35, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 1.2 } });
 
       /* ---- hero (v7): the genie emerges from smoke, the headline rises line by line, CTAs land ---- */
+      if ($('.hx:not(.hm)').length) { // the home hero (.hm) enters with CSS, see hero.css
       var hin = gsap.timeline({ delay: document.querySelector('.intro') ? 1.75 : 0.1 }); // wait for the loading intro
       hin.from('.hx-img', { scale: 1.12, opacity: 0, filter: 'blur(10px)', duration: 1.6, ease: 'power2.out', clearProps: 'filter' })
         .from('.hx-smk i', { opacity: 0, scale: 0.7, duration: 1.4, ease: 'power2.out', stagger: 0.12 }, 0)
@@ -92,6 +93,7 @@ export function initMotion() {
         .from('.hx-cta .btn', { y: 26, scale: 0.94, opacity: 0, duration: 0.75, ease: 'back.out(1.7)', stagger: 0.08, clearProps: 'transform,opacity' }, 1.0)
         .from('.hx-bn, .hx-18', { y: 20, opacity: 0, duration: 0.7, ease: E, stagger: 0.08, clearProps: 'transform,opacity' }, 1.15)
         .from('.cn', { scale: 0, rotation: -60, opacity: 0, duration: 0.9, ease: 'back.out(2)', stagger: 0.12 }, 0.6);
+      }
       /* idle life: the genie floats, coins bob, the smoke drifts (transforms only) */
       gsap.to('.hx-art', { y: desk ? -14 : -8, duration: 3.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       $('.cn').forEach(function (c, i) {
@@ -104,7 +106,7 @@ export function initMotion() {
       var hs = { trigger: '.hx', start: 'top top', end: 'bottom top', scrub: true };
       gsap.to('.hx-bg', { yPercent: desk ? 10 : 14, ease: 'none', scrollTrigger: hs });   // artwork drifts slower than the page
       gsap.to('.hx-fx', { y: desk ? -160 : -110, ease: 'none', scrollTrigger: hs });     // coins drift faster (depth)
-      gsap.to('.hx-c', { y: desk ? -40 : -20, ease: 'none', scrollTrigger: hs });
+      gsap.to('.hx:not(.hm) .hx-c', { y: desk ? -40 : -20, ease: 'none', scrollTrigger: hs });
 
       /* ---- ticker & follow marquee lean into the scroll ---- */
       gsap.to('.tick-in', { xPercent: -12, ease: 'none', scrollTrigger: { trigger: '.tick', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
