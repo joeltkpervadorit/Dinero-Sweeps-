@@ -27,11 +27,13 @@ export default function GenieCoins() {
   const frontRef = useRef(null);
 
   useEffect(() => {
-    const ban = backRef.current.parentElement;
+    const backCv = backRef.current; // kept: the refs are already empty when a late resize arrives on close
+    const frontCv = frontRef.current;
+    const ban = backCv.parentElement;
     const genie = ban.querySelector('.au-genie');
     const title = ban.querySelector('.au-copy');
-    const back = backRef.current.getContext('2d');
-    const front = frontRef.current.getContext('2d');
+    const back = backCv.getContext('2d');
+    const front = frontCv.getContext('2d');
     const still = reducedMotion();
     let W = 0, H = 0, g = null, floor = 0, drop = 0.5, sprite = null, raf = 0, start = 0, hits = 0, gone = false;
 
@@ -78,8 +80,8 @@ export default function GenieCoins() {
     };
 
     const resize = () => {
-      [W, H] = fitCanvas(backRef.current);
-      fitCanvas(frontRef.current);
+      [W, H] = fitCanvas(backCv);
+      fitCanvas(frontCv);
       g = { x: genie.offsetLeft, y: genie.offsetTop, w: genie.offsetWidth, h: genie.offsetWidth / 2 };
       floor = title.offsetTop + title.offsetHeight;
       drop = Math.sqrt((2 * (touchY() + SIZE * g.w)) / (G * g.w)); // free fall from just above the card
