@@ -3,6 +3,8 @@
 import './auth-modal.css';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { signIn } from '@/components/site/auth/session.js';
+import CoinRain from '@/components/site/auth/CoinRain.jsx';
+import GenieCoins from '@/components/site/auth/GenieCoins.jsx';
 import { AFTER_AUTH_HREF, AUTH_ART, AUTH_COPY, AUTH_HASH, LEGAL_LINKS } from '@/components/site/auth/authContent.js';
 
 /* Log in / Register modal, mounted once in the root layout. Any link to `#login` or `#signup` opens it on the
@@ -18,11 +20,11 @@ const I = {
   eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   eyeOff: 'M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2',
   gift: 'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5.5-3.5-5.5-1S10 7 12 7zm0 0c1.5-3 5.5-3.5 5.5-1S14 7 12 7z',
-  badge: 'M12 2l2.4 2.1 3.2-.3.8 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.8 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.8-3.1-2.8-1.6 1.2-3-1.2-3 2.8-1.6.8-3.1 3.2.3zM8.5 12l2.3 2.3 4.7-4.6',
   back: 'M15 5l-7 7 7 7',
   mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c.6-3.6 3.8-5.5 8-5.5s7.4 1.9 8 5.5z',
+  lock: 'M5 11h14v10H5zM8 11V7.5a4 4 0 0 1 8 0V11M12 15v2.5',
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
-  spark: 'M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z',
 };
 const Svg = ({ d, className = 'au-i' }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -37,13 +39,14 @@ const GoogleMark = () => (
   </svg>
 );
 
-function Field({ label, error, type = 'text', reveal = false, ...input }) {
+function Field({ label, icon, error, type = 'text', reveal = false, ...input }) {
   const id = useId();
   const [shown, setShown] = useState(false);
   return (
     <div className="au-f">
       <label htmlFor={id}>{label}</label>
       <div className={`au-in${error ? ' bad' : ''}`}>
+        <Svg d={I[icon]} className="au-i au-lead" />
         <input id={id} type={reveal && shown ? 'text' : type} aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-e` : undefined} {...input} />
         {reveal ? (
@@ -100,8 +103,8 @@ function LoginForm({ onForgot, onDone }) {
   return (
     <form className="au-form" onSubmit={f.submit} noValidate>
       <GoogleButton onDone={onDone} />
-      <Field label="Username or email" placeholder="Username" autoComplete="username" error={f.errors.user} {...f.bind('user')} />
-      <Field label="Password" placeholder="Password" type="password" reveal autoComplete="current-password" error={f.errors.password} {...f.bind('password')} />
+      <Field label="Username or email" icon="user" placeholder="Username" autoComplete="username" error={f.errors.user} {...f.bind('user')} />
+      <Field label="Password" icon="lock" placeholder="Password" type="password" reveal autoComplete="current-password" error={f.errors.password} {...f.bind('password')} />
       <button type="submit" className="au-btn" disabled={f.busy}>{f.busy ? 'Logging in…' : 'Log in'}</button>
       <div className="au-row">
         <label className="au-check">
@@ -124,11 +127,11 @@ function SignupForm({ onDone }) {
   return (
     <form className="au-form" onSubmit={f.submit} noValidate>
       <GoogleButton onDone={onDone} />
-      <Field label="Email" type="email" placeholder="name@example.com" autoComplete="email" inputMode="email" error={f.errors.email} {...f.bind('email')} />
-      <Field label="Username" placeholder="Username" autoComplete="username" error={f.errors.username} {...f.bind('username')} />
-      <Field label="Password" placeholder="Password" type="password" reveal autoComplete="new-password" error={f.errors.password} {...f.bind('password')} />
-      <Field label="Confirm password" placeholder="Confirm password" type="password" reveal autoComplete="new-password" error={f.errors.confirm} {...f.bind('confirm')} />
-      <Field label="Referral code (optional)" placeholder="Enter a referral code" autoComplete="off" {...f.bind('referral')} />
+      <Field label="Email" icon="mail" type="email" placeholder="name@example.com" autoComplete="email" inputMode="email" error={f.errors.email} {...f.bind('email')} />
+      <Field label="Username" icon="user" placeholder="Username" autoComplete="username" error={f.errors.username} {...f.bind('username')} />
+      <Field label="Password" icon="lock" placeholder="Password" type="password" reveal autoComplete="new-password" error={f.errors.password} {...f.bind('password')} />
+      <Field label="Confirm password" icon="lock" placeholder="Confirm password" type="password" reveal autoComplete="new-password" error={f.errors.confirm} {...f.bind('confirm')} />
+      <Field label="Referral code (optional)" icon="gift" placeholder="Enter a referral code" autoComplete="off" {...f.bind('referral')} />
       <div className="au-f">
         <label className={`au-check top${f.errors.agree ? ' bad' : ''}`}>
           <input type="checkbox" {...f.bind('agree')} checked={f.values.agree} value={undefined} aria-invalid={f.errors.agree ? true : undefined} /><i aria-hidden="true" />
@@ -153,7 +156,7 @@ function ForgotForm({ onBack }) {
       ) : (
         <>
           <p className="au-sub">Enter the email on your account and we&apos;ll send you a link to set a new password.</p>
-          <Field label="Email" type="email" placeholder="name@example.com" autoComplete="email" inputMode="email" error={f.errors.email} {...f.bind('email')} />
+          <Field label="Email" icon="mail" type="email" placeholder="name@example.com" autoComplete="email" inputMode="email" error={f.errors.email} {...f.bind('email')} />
           <button type="submit" className="au-btn">Send reset link</button>
         </>
       )}
@@ -161,19 +164,21 @@ function ForgotForm({ onBack }) {
   );
 }
 
+/* Title, the coin act and the genie leaning on the edge of the rewards card. */
 function Banner() {
   return (
     <div className="au-ban">
-      <img className="au-photo" src={AUTH_ART.photo} alt="" />
-      <i className="au-bulbs" aria-hidden="true" />
-      <span className="au-genie" aria-hidden="true"><img src={AUTH_ART.genie} alt="" width={420} height={536} /></span>
+      <GenieCoins />
       <div className="au-copy">
+        <img className="au-logo" src={AUTH_ART.logo} alt="" width={112} height={192} />
         <h2 id="au-title"><span>{AUTH_COPY.title}</span> <em>{AUTH_COPY.brand}</em></h2>
-        <p className="au-offer"><Svg d={I.spark} />{AUTH_COPY.offer}</p>
+      </div>
+      <div className="au-genie" aria-hidden="true"><img src={AUTH_ART.genie} alt="" width={1200} height={600} /></div>
+      <div className="au-deck">
         <p className="au-kick">{AUTH_COPY.rewardsLabel}</p>
         <ul className="au-rw">
           {AUTH_COPY.rewards.map((r) => (
-            <li key={r.text}><span><Svg d={I[r.icon]} /></span>{r.text}</li>
+            <li key={r.amount}><b>{r.amount}</b> <span>{r.when}</span></li>
           ))}
         </ul>
         <p className="au-legal">{AUTH_COPY.legal}</p>
@@ -308,21 +313,26 @@ export default function AuthModal() {
 
   return (
     <div className="au" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+      <div className="au-scene" aria-hidden="true"><CoinRain /></div>
       <div ref={panel} className="au-p" role="dialog" aria-modal="true" aria-labelledby="au-title" tabIndex={-1}>
         <button type="button" className="au-x" onClick={close} aria-label="Close"><Svg d={I.close} /></button>
-        <Banner />
-        {view !== 'forgot' ? (
-          <div className="au-tabs" role="tablist" aria-label="Account">
-            {[['login', 'Log in'], ['signup', 'Register']].map(([id, label]) => (
-              <button key={id} type="button" role="tab" id={`au-t-${id}`} aria-selected={tab === id} aria-controls="au-body"
-                className={tab === id ? 'on' : ''} onClick={() => setView(id)}>{label}</button>
-            ))}
+        <div className="au-scroll">
+          <Banner />
+          <div className="au-main">
+            {view !== 'forgot' ? (
+              <div className="au-tabs" role="tablist" aria-label="Account">
+                {[['login', 'Log in'], ['signup', 'Register']].map(([id, label]) => (
+                  <button key={id} type="button" role="tab" id={`au-t-${id}`} aria-selected={tab === id} aria-controls="au-body"
+                    className={tab === id ? 'on' : ''} onClick={() => setView(id)}>{label}</button>
+                ))}
+              </div>
+            ) : null}
+            <div className="au-body" id="au-body" role={view !== 'forgot' ? 'tabpanel' : undefined} aria-labelledby={view !== 'forgot' ? `au-t-${tab}` : undefined}>
+              {view === 'forgot' ? <ForgotForm onBack={() => setView('login')} />
+                : view === 'signup' ? <SignupForm key="signup" onDone={done} />
+                  : <LoginForm key="login" onForgot={() => setView('forgot')} onDone={done} />}
+            </div>
           </div>
-        ) : null}
-        <div className="au-body" id="au-body" role={view !== 'forgot' ? 'tabpanel' : undefined} aria-labelledby={view !== 'forgot' ? `au-t-${tab}` : undefined}>
-          {view === 'forgot' ? <ForgotForm onBack={() => setView('login')} />
-            : view === 'signup' ? <SignupForm key="signup" onDone={done} />
-              : <LoginForm key="login" onForgot={() => setView('forgot')} onDone={done} />}
         </div>
       </div>
     </div>
