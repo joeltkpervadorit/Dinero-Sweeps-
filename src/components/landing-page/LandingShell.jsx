@@ -29,6 +29,7 @@ import SiteFooter from '@/components/landing-page/sections/SiteFooter.jsx';
 import Mascot from '@/components/landing-page/mascot/Mascot.jsx';
 import GenieSmoke from '@/components/landing-page/GenieSmoke/GenieSmoke.jsx';
 import PageSound from '@/components/landing-page/PageSound/PageSound.jsx';
+import WelcomeToast from '@/components/landing-page/WelcomeToast/WelcomeToast.jsx';
 import Intro from '@/components/landing-page/sections/Intro.jsx';
 import LandingEffects from '@/components/landing-page/LandingEffects.jsx';
 
@@ -69,6 +70,7 @@ export default function LandingShell() {
       <Mascot />
       <GenieSmoke />
       <PageSound />
+      <WelcomeToast />
       <Intro />
       <LandingEffects />
     </>

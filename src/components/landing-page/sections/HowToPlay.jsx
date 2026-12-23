@@ -102,7 +102,7 @@ export default function HowToPlay() {
   }, []);
 
   return (
-    <section className="sec wrap hp" aria-label="How to Play" ref={ref}>
+    <section className="sec wrap hp" id="how-to-play" aria-label="How to Play" ref={ref}>
       <div className="sh">
         <span className="kick">3 easy steps</span>
         <h2 className="h2 rv"><span className="ln"><i>How to play</i></span><span className="ln"><i>in <em>3 easy steps</em></i></span></h2>

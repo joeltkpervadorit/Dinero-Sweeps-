@@ -1,0 +1,26 @@
+/* Welcome message: bottom centre; on small screens it sits above the round genie / sound buttons. */
+.wt{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:48;margin-inline:auto;box-sizing:border-box;
+  display:flex;align-items:flex-start;gap:12px;width:min(440px,calc(100vw - 24px));padding:14px 12px 14px 14px;border-radius:20px;
+  font-family:"Figtree",system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#2a1257,#170b35);
+  box-shadow:0 16px 40px rgba(5,2,18,.65),inset 0 0 0 1px rgba(255,133,248,.4),0 0 24px rgba(254,73,243,.22);
+  animation:wt-in .45s cubic-bezier(.2,1.1,.4,1) both}
+.wt-logo{flex:none;width:48px;height:48px;padding:3px;box-sizing:border-box;border-radius:13px;object-fit:contain;background:#12082a;box-shadow:inset 0 0 0 1px rgba(255,207,90,.5)}
+.wt-tx{flex:1;min-width:0}
+.wt p{margin:0;font-size:15px;line-height:1.42;font-weight:500}
+.wt small{display:block;margin-top:5px;font-size:12px;color:#c9bfe6}
+.wt-btns{display:flex;gap:8px;margin-top:11px}
+.wt-go,.wt-tour{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;
+  font:800 14px/1 "Figtree",system-ui,sans-serif;text-decoration:none}
+.wt-go{color:#2a1400;background:linear-gradient(180deg,#ffe08a,#ffcf5a 60%,#f5a623)}
+.wt-tour{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,133,248,.45)}
+.wt-go:hover{filter:brightness(1.07)}
+.wt-tour:hover{background:rgba(255,133,248,.2)}
+.wt-x{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-8px -6px 0 -6px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#c9bfe6;background:none}
+.wt-x:hover{color:#fff;background:rgba(255,255,255,.1)}
+.wt :is(a,button):focus-visible{outline:2px solid #ffcf5a;outline-offset:2px}
+/* one card at a time in this corner: Dino's goodbye card waits until the welcome is closed */
+body:has(.wt) .ds-genie-bye{display:none}
+#how-to-play{scroll-margin-top:72px}
+@keyframes wt-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.wt{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.wt{animation:none}}
