@@ -4,10 +4,10 @@ import Countdown from './Countdown'
 import useHeroSlider from '../hooks/useHeroSlider'
 import { ROUTES } from '../data/home'
 
-// 4 slides: Happy Hour (countdown) · Tournament (prize list) · Treasure awaits · Daily spin.
+// 3 slides: Happy Hour (countdown) · Tournament (prize list) · Treasure awaits.
 // All text is live HTML on top of the art (art has NO baked text). Replace "#" hrefs with real routes.
 export default function Hero({ happyHourEndsAt }) {
-  const { track, cur, go } = useHeroSlider(4)
+  const { track, cur } = useHeroSlider(3)
   const on = (i) => (cur === i ? ' on' : '')
   return (
     <section className="hh" aria-label="Featured">
@@ -55,20 +55,6 @@ export default function Hero({ happyHourEndsAt }) {
             <a className="hq-c" href={ROUTES.arcade}><i aria-hidden="true">🎁</i>Daily rewards</a>
           </div>
         </article>
-
-        {/* 4 · Daily spin */}
-        <article className={`hh-s${on(3)}`}>
-          <span className="ph" style={{ background: 'url(/lobby/hero/spin-wheel.webp) center/cover no-repeat' }} />
-          <div className="hh-tx">
-            <span className="hh-k">Daily spin</span>
-            <h2 className="hh-t">Spin the golden <em>wheel</em></h2>
-            <p className="hh-p">Gems, coins and surprises waiting every day.</p>
-            <a className="btn sm" href={ROUTES.arcade}>Spin now</a>
-          </div>
-        </article>
-      </div>
-      <div className="hh-d">
-        {[0, 1, 2, 3].map((i) => <button key={i} type="button" aria-label={`Slide ${i + 1}`} aria-current={cur === i ? 'true' : 'false'} onClick={() => go(i)} />)}
       </div>
     </section>
   )

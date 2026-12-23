@@ -44,6 +44,15 @@ export const TOURNAMENTS = [
   { name: 'Spooky Night Slam', img: '/lobby/featured/spooky-cat.webp', live: false, secs: 5 * 86400 + 3600 * 2, prize: '400 SC' },
 ]
 
+// Shortcuts under the hero. icon = index in icons.webp (or img), glow = light colour,
+// badge = number of offers, secs = countdown under the label
+export const QUICK_LINKS = [
+  { label: 'Flash sale', href: ROUTES.stores, icon: 15, glow: '#c04bff', badge: 2 },
+  { label: 'Join now', href: ROUTES.arcade, icon: 0, glow: '#ffb52e', secs: TOURNAMENTS[0].secs },
+  { label: 'Refer a friend', href: ROUTES.referral, img: '/assets/icon-refer-earn.webp', glow: '#ff4b9a' },
+  { label: 'Daily rewards', href: ROUTES.arcade, icon: 19, glow: '#ffcf5a' },
+]
+
 // Coin packages: [gold coins, free sweeps coins, price in USD, optional tag]
 export const PACKAGES = [[5000, 5, 5], [10000, 10, 10, 'Popular'], [15000, 15, 15], [25000, 25, 25], [50000, 50, 50, 'Best value'], [100000, 100, 100]]
 

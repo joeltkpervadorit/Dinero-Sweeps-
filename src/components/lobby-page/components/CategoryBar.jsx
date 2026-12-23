@@ -17,7 +17,7 @@ export default function CategoryBar({ active = 'Lobby', onSearch }) {
   // keep the active chip in view on small screens
   useEffect(() => {
     const el = rail.current?.querySelector('[aria-current]')
-    if (el && rail.current) rail.current.scrollLeft = el.offsetLeft - 8
+    if (el && rail.current) rail.current.scrollLeft = el.offsetLeft - rail.current.offsetLeft - 14
   }, [active])
 
   const close = () => { setOpen(false); setQ('') }

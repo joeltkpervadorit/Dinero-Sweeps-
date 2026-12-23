@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import WorldLayers from './components/WorldLayers'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import QuickLinks from './components/QuickLinks'
 import CategoryBar from './components/CategoryBar'
 import { Ticker, RecentWinners, Top10, TopFish, HotPromotions, Packages, GameProviders } from './components/Sections'
 import Spotlight from './components/Spotlight'
@@ -35,6 +36,7 @@ export default function LobbyShell() {
       <Navbar />
       <main className="hm" ref={main}>
         <Hero />
+        <QuickLinks />
         <CategoryBar />
         <Ticker />
         <RecentWinners />

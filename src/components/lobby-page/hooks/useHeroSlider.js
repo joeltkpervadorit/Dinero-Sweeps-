@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-// Snap-scroll hero: dots, autoplay every 5.2s (pauses on touch / hover / hidden tab), keeps `cur` in sync with swipes.
+// Snap-scroll hero: autoplay every 5.2s (pauses on touch / hover / hidden tab), keeps `cur` in sync with swipes.
 export default function useHeroSlider(count, interval = 5200) {
   const track = useRef(null)
   const [cur, setCur] = useState(0)
